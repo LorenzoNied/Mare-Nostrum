@@ -2,61 +2,62 @@
 
 Jogo de estratégia e economia no Mediterrâneo (Godot 4.7 + GDScript).
 
-**Etapa atual: 2 — Território.** O relevo é lido em 25.600 × 13.031 pixels (~0,18 km) e juntado em **células de 6 × 6** (~1 km): o mapa do jogo tem 4.267 × 2.172 células, os "quadradinhos" que aparecem na tela, como no Crownage. Rios grandes do Natural Earth + rios pequenos calculados pelo relevo (1 célula); escolha do local da capital, território inicial redondo, dinheiro e expansão célula a célula.
+**Etapa atual: 2 — Território.** O mapa tem **25.600 × 13.031 células** (~180 m cada), os "quadradinhos" que aparecem na tela. Os Alpes e outras montanhas têm vales e 46 passagens reais.
 
 ## Como rodar
 
 0. **Só na primeira vez** (o mapa gerado não vai para o git, é grande):
    `node tools/baixar_relevo.mjs` (baixa ~1,1 GB de relevo) e depois
-   `node --max-old-space-size=8192 tools/gerar_mapa.mjs` (~2 minutos).
+   `node tools/gerar_mapa.mjs` (~3 minutos).
 1. Abra o Godot (`C:\Users\Lorenzo\Godot\Godot_v4.7.2-stable_win64.exe`), clique em **Importar** e escolha o `project.godot` desta pasta.
 2. Aperte **F5** para jogar.
 
 **Controles** (no estilo do Crownage)
 - Roda do mouse: zoom · Arrastar o mapa (ou WASD/setas): mover
-- Início: escolha nome, capital e cor → passe o mouse no mapa: o **território que vai nascer ali aparece em tempo real** (círculo de ~10 células em volta da capital, cortado pelo mar, rios grandes e terreno inabitável). Onde não dá para fundar, fica só o mouse. → clique e confirme.
+- Início: escolha nome, capital e cor → passe o mouse no mapa: o **território que vai nascer ali** aparece em quadradinhos, na cor do reino. Ele tem tamanho fixo e se molda como um slime: perto de rio, mar ou montanha, escorre para os lados. Onde não dá para fundar, fica só o mouse.
 - **Clique em terra livre perto da fronteira** (até 5 células): o reino conquista um **pedacinho de ~15 células** ali, crescendo a partir da fronteira. Cada clique custa o preço dessas células.
-- **Só terra firme tem dono**: mar, lagos e rios nunca. Dá para conquistar do outro lado de um rio, mas a água continua sem dono.
+- **Só terra firme tem dono**: mar, lagos e rios nunca. Por enquanto, rios são barreiras: atravessá-los virá em outra etapa.
 - **Reiniciar** (barra do topo): apaga o reino e começa outra partida (pede confirmação).
-- **Inabitável** (não dá para nascer nem expandir): montanhas, picos (> 2.500 m) e deserto profundo (< 50 mm/ano).
-- Tamanho da célula: `[mapa] pixels_por_celula` (gerador); zoom máximo = célula com ~24 pixels de tela (`zoom_max`).
+- **Inabitável**: encostas e picos (bem acima do vale mais próximo) e deserto profundo. Vales, planaltos e passagens são livres.
+- **Rios**: de perto, quanto mais importante, mais largo; de longe, todos viram uma linha fina, e os pequenos vão sumindo.
 
 ## Como ajustar
 
 - **Números do jogo** (zoom, território, custos de terreno, preços, cores): edite `config/balanco.cfg`, salve e aperte F5.
-- **Regras dos biomas** (seção `[biomas]`) e geografia: depois de mudar, rode `node --max-old-space-size=8192 tools/gerar_mapa.mjs` (~2 min) e então F5.
+- **Biomas, montanhas e rios** (seções `[biomas]` e `[rios]`): depois de mudar, rode `node tools/gerar_mapa.mjs` (~3 min) e então F5.
+- **Abrir outra passagem nas montanhas**: acrescente uma linha em `tools/gerador/passos_montanha.mjs` e rode o gerador.
 
 ## O que cada arquivo faz
 
-| Arquivo | Em palavras simples |
+Cada pasta cuida de um assunto, e cada arquivo de uma tarefa. As regras de organização estão no `CLAUDE.md`.
+
+| Onde | Em palavras simples |
 |---|---|
-| `CLAUDE.md` | Regras do projeto para a IA (imagens sempre geradas pelo Codex, com prompt aprovado antes). |
-| `project.godot` | A "ficha" do projeto: nome, cena inicial, janela e scripts sempre carregados. |
 | `config/balanco.cfg` | **Todos os números de ajuste**, com comentários. |
-| `cenas/Principal.tscn` | A tela do jogo: mapa, ícones, câmera, painéis e janela de início. |
-| `scripts/Principal.gd` | O "maestro": controla as fases (início → escolher local com prévia → jogando), o mouse e o reinício da partida. |
-| `scripts/Config.gd` | Lê o `balanco.cfg` e entrega os números (`Config.numero(...)`). |
-| `scripts/DadosMapa.gd` | A "memória" do mapa: bioma, altitude, rio, lago e costa de cada célula, lidos bloco a bloco conforme a necessidade. |
-| `scripts/Biomas.gd` | A lista de biomas (número e nome). |
-| `scripts/Territorio.gd` | Quem é dono de cada célula (guardado por bloco). Funda a capital (círculo cortado por mar, rios grandes e terreno inabitável), calcula a prévia e o motivo de não poder fundar, faz os cliques crescerem célula a célula, cobrando cada uma. |
-| `scripts/Reino.gd` | A ficha de um reino: nome, capital, cor, dinheiro, tamanho. |
-| `scripts/Mapa.gd` | Mostra o mapa: de longe, a visão geral (8x menor); de perto, os blocos detalhados, carregados só quando aparecem na tela. |
-| `shaders/mapa.gdshader` | Pinta cada célula na placa de vídeo (fronteiras na beirada dos quadradinhos): bioma, relevo, mar, rios, neve, cor do dono, fronteiras e destaques. |
-| `scripts/CameraMapa.gd` | Zoom no cursor, arrastar, viagem suave até a capital. |
-| `scripts/IconeCapital.gd` | Marca a capital com o nome. Usa `assets/icones/capital.png` quando existir; até lá, um losango provisório. |
-| `scripts/TelaInicio.gd` | Janela de nome do reino, capital e cor. |
-| `scripts/BarraTopo.gd` | Barra do topo: reino, dinheiro, território e botão Reiniciar. |
-| `scripts/InfoPixel.gd` | Painel da célula sob o mouse (bioma, clima, dono, preço) e a ajuda embaixo. |
-| `scripts/Estilo.gd` | Visual de pergaminho e madeira dos painéis e botões. |
-| `scripts/Formato.gd` | Escreve números no formato brasileiro (12.345). |
-| `assets/mapa/` | Mapa pronto, criado pelo gerador: `blocos/` (325 blocos de 1024×1024), `visao_geral`, `clima` e `mapa_info.json`. Fora do git. |
-| `assets/texturas/` | Texturas de pixel art dos biomas, **geradas pelo Codex** (`originais/`), e a folha `biomas.png` que o jogo usa. |
-| `tools/preparar_texturas.gd` | Junta as texturas do Codex na folha `biomas.png` (rode depois de gerar novas: `Godot --headless --path . -s res://tools/preparar_texturas.gd`). |
-| `tools/baixar_relevo.mjs` | Baixa os 11.622 pedaços de relevo (AWS Terrain Tiles). |
-| `tools/gerar_mapa.mjs` | Gerador: lê relevo, rios, lagos e clima reais, aplica as regras de bioma, junta os pixels em células, calcula os rios pequenos (por onde a chuva escorre) e cria `assets/mapa/`. |
-| `tools/ancoras_clima.mjs` | Temperatura e chuva reais de ~160 lugares, usadas para o clima de cada pixel. |
-| `tools/testes/` | Testes rápidos (ex.: `teste_reiniciar.gd`). |
-| `tools/previas/` | Fotos automáticas do jogo, criadas com `Godot --path . -- --previa`. |
+| `cenas/partida.tscn` | A tela do jogo: mapa, prévia, câmera, fases e painéis. |
+| **`scripts/nucleo/`** | **Ferramentas usadas por todos** |
+| `config.gd` · `formato.gd` | Lê o `balanco.cfg` · escreve números no formato brasileiro (12.345). |
+| **`scripts/mundo/`** | **O mapa** |
+| `dados_mapa.gd` | A "memória": responde o que existe em cada célula. |
+| `blocos_mapa.gd` | Lê do disco só os pedaços necessários, sem travar. |
+| `biomas.gd` · `clima.gd` | A lista de biomas · temperatura e chuva de cada lugar. |
+| `mapa.gd` · `camera_mapa.gd` | Mostra o mapa no detalhe certo para o zoom · zoom e arrastar. |
+| **`scripts/territorio/`** | **As regras de território** |
+| `territorio.gd` | A porta de entrada: reinos, preços, fundar e conquistar. |
+| `reino.gd` · `donos.gd` | A ficha de um reino · quem é dono de cada célula. |
+| `fundacao.gd` · `crescimento.gd` | Calcula o território inicial · faz um clique conquistar terra. |
+| `janela.gd` · `fila_prioridade.gd` | Cópia de um pedaço do mapa e fila que deixam essas contas rápidas. |
+| **`scripts/partida/`** | **As fases do jogo** |
+| `partida.gd` | O "maestro": início → escolher onde nascer → jogar. |
+| `fase_nascer.gd` · `fase_jogando.gd` | Controles de cada fase. |
+| `previa_slime.gd` | A prévia que se molda embaixo do mouse. |
+| **`scripts/interface/`** | **Painéis**: tela de início, barra do topo, informações da célula, ícone da capital e o estilo de pergaminho. |
+| `shaders/` | `mapa` pinta cada célula na placa de vídeo; `slime` pinta a prévia. |
+| `assets/mapa/` | Mapa pronto, criado pelo gerador. Fora do git. |
+| `assets/texturas/` | Texturas dos biomas, **geradas pelo Codex**. |
+| `tools/gerar_mapa.mjs` | O gerador do mapa. Cada passo mora em `tools/gerador/`: relevo, água, clima, rios, biomas, passagens e gravação. |
+| `tools/baixar_relevo.mjs` · `tools/preparar_texturas.gd` | Baixa o relevo real · junta as texturas do Codex em uma folha. |
+| `testes/` | Testes das regras, das passagens e do desempenho, e as fotos automáticas. O comando está no topo de cada arquivo. |
 
 ## De onde vêm os dados
 

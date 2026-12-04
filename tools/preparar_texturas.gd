@@ -1,7 +1,7 @@
 # preparar_texturas.gd — pega as texturas geradas pelo Codex
 # (assets/texturas/originais/*.png, grandes) e cria a "folha" que o jogo usa:
 # assets/texturas/biomas.png — 64 pixels de largura, um quadrado 64x64 por
-# bioma, na ordem de scripts/Biomas.gd. Biomas sem textura ficam com a cor
+# bioma, na ordem de scripts/mundo/biomas.gd. Biomas sem textura ficam com a cor
 # lisa do balanco.cfg.
 # Uso:  Godot --headless --path . -s res://tools/preparar_texturas.gd
 extends SceneTree

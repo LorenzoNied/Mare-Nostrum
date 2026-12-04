@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/partida/partida.gd" id="partida"]
+[ext_resource type="Script" path="res://scripts/mundo/mapa.gd" id="mapa"]
+[ext_resource type="Script" path="res://scripts/mundo/camera_mapa.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/partida/previa_slime.gd" id="previa"]
+[ext_resource type="Shader" path="res://shaders/slime.gdshader" id="slime"]
+[ext_resource type="Script" path="res://scripts/partida/fase_nascer.gd" id="nascer"]
+[ext_resource type="Script" path="res://scripts/partida/fase_jogando.gd" id="jogando"]
+[ext_resource type="Script" path="res://scripts/interface/info_celula.gd" id="info"]
+[ext_resource type="Script" path="res://scripts/interface/barra_topo.gd" id="barra"]
+[ext_resource type="Script" path="res://scripts/interface/tela_inicio.gd" id="inicio"]
+
+[sub_resource type="ShaderMaterial" id="material_slime"]
+shader = ExtResource("slime")
+
+[node name="Partida" type="Node2D"]
+script = ExtResource("partida")
+
+[node name="Mapa" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("mapa")
+
+[node name="PreviaSlime" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+material = SubResource("material_slime")
+centered = false
+script = ExtResource("previa")
+
+[node name="Icones" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("camera")
+
+[node name="FaseNascer" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("nascer")
+
+[node name="Confirmar" type="ConfirmationDialog" parent="FaseNascer"]
+title = "Fundar capital"
+ok_button_text = "Fundar aqui"
+cancel_button_text = "Escolher outro lugar"
+
+[node name="FaseJogando" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("jogando")
+
+[node name="InfoCelula" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("info")
+
+[node name="BarraTopo" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("barra")
+
+[node name="TelaInicio" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("inicio")
+
+[node name="ConfirmarReinicio" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Reiniciar partida"
+ok_button_text = "Reiniciar"
+dialog_text = "Começar uma nova partida?
+O reino atual será perdido."
+cancel_button_text = "Continuar jogando"
