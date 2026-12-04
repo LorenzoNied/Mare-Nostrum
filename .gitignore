@@ -1,0 +1,12 @@
+# Pasta interna do Godot (recriada sozinha)
+.godot/
+# Dados brutos baixados (grandes; o gerador cria os arquivos do jogo a partir deles)
+tools/dados_brutos/
+# Exportações
+build/
+*.tmp
+# Mapa gerado (grande): rode "node --max-old-space-size=8192 tools/gerar_mapa.mjs"
+assets/mapa/blocos/
+assets/mapa/*.bin.gz
+# Fotos automáticas de conferência
+tools/previas/

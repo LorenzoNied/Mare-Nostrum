@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/Principal.gd" id="1_principal"]
+[ext_resource type="Script" path="res://scripts/Mapa.gd" id="2_mapa"]
+[ext_resource type="Script" path="res://scripts/CameraMapa.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scripts/InfoPixel.gd" id="4_info"]
+[ext_resource type="Script" path="res://scripts/BarraTopo.gd" id="5_barra"]
+[ext_resource type="Script" path="res://scripts/TelaInicio.gd" id="6_inicio"]
+
+[node name="Principal" type="Node2D"]
+script = ExtResource("1_principal")
+
+[node name="Mapa" type="Sprite2D" parent="."]
+script = ExtResource("2_mapa")
+
+[node name="Icones" type="Node2D" parent="."]
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("3_camera")
+
+[node name="InfoPixel" type="CanvasLayer" parent="."]
+script = ExtResource("4_info")
+
+[node name="BarraTopo" type="CanvasLayer" parent="."]
+script = ExtResource("5_barra")
+
+[node name="TelaInicio" type="CanvasLayer" parent="."]
+script = ExtResource("6_inicio")
