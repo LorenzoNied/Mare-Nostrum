@@ -4,16 +4,36 @@ Jogo de estratégia e economia do Mediterrâneo ao Japão (Godot 4.7 + GDScript)
 
 **Etapa atual: 3 — Cidade viva.** O mapa vai do Atlântico ao Himalaia e do sul do Saara ao meio da Escandinávia: **55.385 × 27.924 células** (~180 m cada), os "quadradinhos" que aparecem na tela. Os Alpes e outras montanhas têm vales e 51 passagens reais. O clima é o real (WorldClim), com 16 biomas (incluindo tundra, taiga, estepe, savana e selva). O norte da Rússia, a Ásia Central, o Tibete e o sul do Saara ficam **fora do mapa**: cobertos por nuvens grossas, como a borda do mapa do Crusader Kings 3. As quatro bordas do mapa também somem numa faixa ondulada de nuvens (~70 km), para o mapa não acabar num corte reto. Ali não se funda, não se expande e não passa rota, e o jogo nem carrega esses pedaços. Bem de longe, o mapa vira aos poucos um **mapa antigo de papel** (a "cartolina"): papel envelhecido, mar em tinta azul desbotada, costa e rios a tinta, as fronteiras e a cor dos reinos, o nome de cada reino em letras antigas, e o fora do mapa vira papel em branco com a borda queimada.
 
-## Como rodar
+## Como instalar e rodar
 
-0. **Só na primeira vez** (o mapa gerado não vai para o git, é grande):
-   `node tools/baixar_relevo.mjs` (baixa ~17 GB de relevo, ~40 min), o clima do
-   WorldClim 2.1 de 10 minutos (`wc2.1_10m_bio.zip` e `wc2.1_10m_elev.zip`, só as
-   camadas bio_1, bio_10, bio_11, bio_12, bio_17 e elev) em `tools/dados_brutos/worldclim/`
-   e depois `node tools/gerar_mapa.mjs` (~20 min com o relevo pronto; precisa de ~8 GB de memória livre).
-   Para testar o gerador depressa: `RECORTE=mediterraneo node tools/gerar_mapa.mjs`.
-1. Abra o Godot (`C:\Users\Lorenzo\Godot\Godot_v4.7.2-stable_win64.exe`), clique em **Importar** e escolha o `project.godot` desta pasta.
-2. Aperte **F5** para jogar.
+O código está no git, mas o mapa (~1 GB) fica num pacote à parte, nas
+[Releases do GitHub](https://github.com/LorenzoNied/Mare-Nostrum/releases).
+
+1. **Godot 4.7.2**: baixe a versão "Standard" (não a .NET) em
+   [godotengine.org](https://godotengine.org/download/archive/4.7.2-stable/) e
+   descompacte numa pasta (não precisa instalar).
+2. **O jogo**: baixe este repositório (`git clone https://github.com/LorenzoNied/Mare-Nostrum.git`
+   ou, no GitHub, **Code → Download ZIP** e descompacte).
+3. **O mapa**: na [Release mais nova](https://github.com/LorenzoNied/Mare-Nostrum/releases/latest),
+   baixe o `mapa_mare_nostrum.zip` e descompacte **dentro da pasta do jogo** (a pasta que tem o
+   `project.godot`). Ele já traz o caminho `assets/mapa/...`; no fim, deve existir
+   `assets/mapa/blocos/` com ~1.600 arquivos. No PowerShell, de dentro da pasta do jogo:
+   `Expand-Archive mapa_mare_nostrum.zip -DestinationPath .`
+   O mapa tem que ser da mesma época do código: se o `assets/mapa/mapa_info.json` mudar num
+   commit novo, baixe a Release nova junto.
+4. Abra o Godot, clique em **Importar**, escolha o `project.godot` da pasta do jogo e depois
+   **Importar e editar**. Na primeira vez ele demora um pouco preparando os arquivos.
+5. Aperte **F5** para jogar.
+
+**Gerar o mapa do zero** (só para quem for mudar o mapa; não precisa para jogar): instale o
+[Node.js](https://nodejs.org) 22 ou mais novo e rode `node tools/baixar_relevo.mjs` (baixa ~17 GB de
+relevo, ~40 min). Baixe o clima do WorldClim 2.1 de 10 minutos (`wc2.1_10m_bio.zip` e
+`wc2.1_10m_elev.zip`, só as camadas bio_1, bio_10, bio_11, bio_12, bio_17 e elev) em
+`tools/dados_brutos/worldclim/`. Depois rode `node --max-old-space-size=8192 tools/gerar_mapa.mjs`
+(~15 min com o relevo pronto; precisa de ~8 GB de memória livre). Para testar o gerador depressa:
+`RECORTE=mediterraneo node tools/gerar_mapa.mjs`. Para publicar um mapa novo, empacote
+`assets/mapa/blocos/` e os `assets/mapa/*.bin.gz` (com o caminho `assets/mapa/`) num
+`mapa_mare_nostrum.zip` e crie uma Release nova com ele.
 
 **Controles** (no estilo do Crownage)
 - Roda do mouse: zoom · Arrastar o mapa (ou WASD/setas): mover
