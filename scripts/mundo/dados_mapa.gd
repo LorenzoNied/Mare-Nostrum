@@ -4,6 +4,7 @@
 extends Node
 
 const INFO := "res://assets/mapa/mapa_info.json"
+const NUVENS := "res://assets/mapa/nuvens.bin.gz"
 
 # Marcas de cada célula (iguais às do gerador, tools/gerador/grade.mjs).
 const F_TERRA := 1
@@ -16,6 +17,8 @@ var tamanho := Vector2i.ZERO       # células do mapa: largura e altura
 var km_por_celula := 1.0
 var blocos: BlocosMapa
 var clima: Clima
+var nuvens: Dictionary             # tamanho e redução da máscara das nuvens (nuvens.gd)
+var mascara_nuvens: PackedByteArray # 0..255 por ponto da máscara (255 = nuvem cheia)
 
 ## Tamanho de uma célula no mundo do jogo (balanco.cfg [visual]).
 var _tamanho_celula := 10.0
@@ -31,8 +34,11 @@ func _ready() -> void:
 	_canto = Vector2(info["lon_min"], info["lat_max"])
 	_graus = Vector2(info["lon_max"] - info["lon_min"], info["lat_max"] - info["lat_min"]) / Vector2(tamanho)
 	blocos = BlocosMapa.new(tamanho, int(info["bloco"]), int(info["niveis"]),
-		int(Config.numero("visual", "blocos_na_memoria")))
+		int(Config.numero("visual", "blocos_na_memoria")), info["blocos_vazios"])
 	clima = Clima.new(info["clima"])
+	nuvens = info["nuvens"]
+	mascara_nuvens = FileAccess.get_file_as_bytes(NUVENS).decompress(
+		int(nuvens["largura"]) * int(nuvens["altura"]), FileAccess.COMPRESSION_GZIP)
 
 
 # ---------------- O que existe em cada célula ----------------------------
@@ -87,6 +93,13 @@ func recorte(area: Rect2i) -> PackedByteArray:
 	return saida
 
 
+## Quanto de nuvem há em cima de uma célula: 0 = nada, 1 = nuvem cheia (fora do mapa).
+func nuvem(c: Vector2i) -> float:
+	var r := int(nuvens["reducao"])
+	var p := (c / r).clamp(Vector2i.ZERO, Vector2i(int(nuvens["largura"]), int(nuvens["altura"])) - Vector2i.ONE)
+	return mascara_nuvens[p.y * int(nuvens["largura"]) + p.x] / 255.0
+
+
 ## 0 = sem rio, 1 = pequeno, 2 = médio, 3 = grande.
 static func classe_rio(marcas: int) -> int:
 	return (marcas >> 4) & 3 if (marcas & F_RIO) else 0
@@ -104,13 +117,14 @@ func mundo(c: Vector2) -> Vector2:
 	return c * _tamanho_celula
 
 
+## Célula em que fica um ponto do mundo do jogo.
+func celula_do_mundo(p: Vector2) -> Vector2i:
+	return Vector2i((p / _tamanho_celula).floor())
+
+
 ## Ponto do mundo no centro de uma célula.
 func centro(c: Vector2i) -> Vector2:
 	return mundo(Vector2(c) + Vector2(0.5, 0.5))
-
-
-func celula_em(ponto_mundo: Vector2) -> Vector2i:
-	return Vector2i((ponto_mundo / _tamanho_celula).floor())
 
 
 func lon_lat(c: Vector2i) -> Vector2:

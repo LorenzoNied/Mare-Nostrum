@@ -1,6 +1,9 @@
 # mapa.gd — mostra o mapa gigante na tela. O mapa existe em vários níveis de
 # detalhe; aqui se escolhe o nível certo para o zoom e só os blocos que
-# aparecem na tela são carregados. Quem pinta cada célula é o shader.
+# aparecem na tela (e numa margem em volta, já prontos para quando o mapa
+# for arrastado) são carregados. Blocos inteiros fora do mapa nem viram
+# imagem: as nuvens (nuvens.gd) cobrem. Quem pinta cada célula é o shader.
+# Bem de longe, o mapa vira aos poucos o mapa antigo de papel ("cartolina").
 # Este nó é ampliado: dentro dele, 1 unidade = 1 célula.
 class_name Mapa
 extends Node2D
@@ -12,6 +15,11 @@ const MAXIMO_REINOS := 9
 var _blocos := {}                   # Vector3i(nível, coluna, linha) -> Sprite2D
 var _aparencia := {}                # valores do shader iguais em todos os blocos
 var _pixels_por_celula := 1.0
+var _margem := Config.numero("visual", "margem_carregar")
+var cartolina := 0.0               # quanto o mapa antigo de papel aparece (0..1)
+var _nuvens := Nuvens.new()
+var _cartolina_comeca := Config.numero("cartolina", "comeca_zoom")
+var _cartolina_inteira := Config.numero("cartolina", "inteira_zoom")
 
 
 func _ready() -> void:
@@ -22,7 +30,9 @@ func _ready() -> void:
 	Territorio.donos.imagem_criada.connect(_trocar_imagem_dono)
 	# O nível mais reduzido fica sempre por baixo, enquanto o resto carrega.
 	for chave in _blocos_visiveis(DadosMapa.blocos.niveis - 1, Rect2(Vector2.ZERO, DadosMapa.tamanho)):
-		_criar_bloco(chave)
+		if not DadosMapa.blocos.vazio(chave):
+			_criar_bloco(chave)
+	add_child(_nuvens)
 
 
 func celula_sob_mouse() -> Vector2i:
@@ -32,24 +42,38 @@ func celula_sob_mouse() -> Vector2i:
 ## Ajusta o que depende do zoom da câmera.
 func ao_mudar_zoom(zoom_camera: float) -> void:
 	_pixels_por_celula = zoom_camera * scale.x
-	_definir("borda_celulas", Config.numero("visual", "fronteira_espessura") / _pixels_por_celula)
+	for nome: String in ["borda", "divisa", "degrade"]:
+		_definir(nome + "_celulas", Config.numero("visual", nome + "_pixels") / _pixels_por_celula)
 	_definir("detalhe", clampf((_pixels_por_celula - 0.3) / 0.7, 0.0, 1.0))
 	_definir("rio_visivel", Vector3(_visibilidade_rio("pequeno"), _visibilidade_rio("medio"), 1.0))
+	cartolina = smoothstep(0.0, 1.0, (_cartolina_comeca - zoom_camera) / (_cartolina_comeca - _cartolina_inteira))
+	_definir("cartolina", cartolina)
+	_nuvens.definir_cartolina(cartolina)
+
+
+## Mostra ou esconde as divisas azuis entre as cidades (para testes).
+func mostrar_divisas(ligadas: bool) -> void:
+	_definir("divisa_opacidade", 1.0 if ligadas else 0.0)
 
 
 func _process(_delta: float) -> void:
 	DadosMapa.blocos.recolher()
 	var tela := get_global_transform_with_canvas().affine_inverse() * Rect2(Vector2.ZERO, get_viewport_rect().size)
-	var querendo := _blocos_visiveis(_nivel_do_zoom(), tela)
+	var nivel := _nivel_do_zoom()
+	var visiveis := _blocos_visiveis(nivel, tela)
+	var querendo := _blocos_visiveis(nivel, tela.grow(maxf(tela.size.x, tela.size.y) * _margem))
 	var completo := true
-	for chave in querendo:
-		if _blocos.has(chave):
+	var montou_da_margem := false   # da margem, só um bloco novo por quadro (não trava)
+	for chave in visiveis + querendo:
+		if _blocos.has(chave) or DadosMapa.blocos.vazio(chave):
 			continue
-		if DadosMapa.blocos.tem(chave):
-			_criar_bloco(chave)
-		else:
+		var na_tela := chave in visiveis
+		if not DadosMapa.blocos.tem(chave):
 			DadosMapa.blocos.pedir(chave)
-			completo = false
+			completo = completo and not na_tela
+		elif na_tela or not montou_da_margem:
+			_criar_bloco(chave)
+			montou_da_margem = montou_da_margem or not na_tela
 	_soltar_blocos(querendo, tela, completo)
 
 
@@ -124,11 +148,12 @@ func _montar_aparencia() -> void:
 	var folha := Image.load_from_file(ProjectSettings.globalize_path(TEXTURAS))
 	_aparencia["t_texturas"] = ImageTexture.create_from_image(folha)
 	_aparencia["cores_bioma"] = _cores_medias(folha)
-	for chave: String in ["mar_fundo", "mar_medio", "mar_raso", "costa_espuma", "rio", "neve"]:
+	for chave: String in ["mar_fundo", "mar_medio", "mar_raso", "costa_espuma", "rio", "neve", "divisa", "papel", "tinta", "mar_tinta"]:
 		_aparencia["cor_" + chave] = Config.cor(chave)
 	for chave: String in ["relevo_intensidade", "ruido_cor", "mar_raso_ate", "mar_medio_ate", "neve_altitude",
-			"territorio_opacidade", "fronteira_opacidade", "forca_textura"]:
+			"fronteira_opacidade", "degrade_forca", "forca_textura"]:
 		_aparencia[chave] = Config.numero("visual", chave)
+	_aparencia["cartolina_relevo"] = Config.numero("cartolina", "relevo")
 
 
 # De longe cada bioma usa uma cor só: a média da textura dele.

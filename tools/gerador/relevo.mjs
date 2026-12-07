@@ -1,27 +1,69 @@
 // relevo.mjs — lê a altitude real (pedaços "terrarium" em Mercator) e
-// encaixa na grade do mapa. O resultado fica guardado em dados_brutos/
-// para as próximas gerações não repetirem este trabalho (~1 minuto).
+// encaixa na grade do mapa. O resultado fica num arquivo em dados_brutos/
+// (2 bytes por célula, linha após linha; ~12 GB no mapa do mundo), que o
+// gerador lê aos pedaços. Só é refeito se o arquivo não existir. Se o
+// relevo do "mundo" já existir e esta grade couber nele, é só recortado.
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
-import { ALTURA, BRUTOS, LARGURA, LON_MAX, LON_MIN, N, etapa, latDeY, lonDeX } from "./grade.mjs";
+import { ALTURA, BRUTOS, D_LAT, D_LON, LARGURA, LAT_MAX, LON_MAX, LON_MIN, N, NOME_RECORTE, RECORTES, etapa, latDeY, lonDeX } from "./grade.mjs";
 import { PASTA_RELEVO, ZOOM, lonParaX } from "../baixar_relevo.mjs";
 
 const GUARDADO = path.join(BRUTOS, `relevo_${LARGURA}x${ALTURA}.bin`);
+const BYTES_LINHA = LARGURA * 2;
+const VOLTAR_LINHAS = 2048;
+let leitura = null;
 
-/** Altitude (m) de cada célula do mapa; negativa no fundo do mar. */
-export function lerRelevo() {
-  if (fs.existsSync(GUARDADO) && fs.statSync(GUARDADO).size === N * 2) {
-    const b = fs.readFileSync(GUARDADO);
-    return new Int16Array(b.buffer, b.byteOffset, N);
-  }
-  const alt = reprojetar();
-  fs.writeFileSync(GUARDADO, new Uint8Array(alt.buffer));
-  return alt;
+/** Cria o arquivo de altitudes, se ainda não existir. Se uma geração
+ * anterior parou no meio (arquivo ".parcial"), continua de onde parou —
+ * voltando VOLTAR_LINHAS, porque as últimas linhas escritas antes de o
+ * processo morrer podem não ter chegado ao disco. */
+export function garantirRelevo() {
+  if (fs.existsSync(GUARDADO) && fs.statSync(GUARDADO).size === N * 2) return;
+  if (recortarDoMundo()) return;
+  const parcial = GUARDADO + ".parcial", existe = fs.existsSync(parcial);
+  const inicio = existe ? Math.max(0, Math.floor(fs.statSync(parcial).size / BYTES_LINHA) - VOLTAR_LINHAS) : 0;
+  if (inicio) etapa(`  relevo: continuando da linha ${inicio}`);
+  const fd = fs.openSync(parcial, existe ? "r+" : "w");
+  reprojetar(inicio, (y, linha) => {
+    fs.writeSync(fd, linha, 0, BYTES_LINHA, y * BYTES_LINHA);
+    if (y % VOLTAR_LINHAS === 0) fs.fsyncSync(fd);   // garante no disco o que já foi feito
+  });
+  fs.closeSync(fd);
+  fs.renameSync(parcial, GUARDADO);
 }
 
-function reprojetar() {
-  const alt = new Int16Array(N);
+// Copia a janela desta grade de dentro do relevo do mundo (mesmos graus por
+// célula). Devolve false se não houver o arquivo ou a grade não encaixar.
+function recortarDoMundo() {
+  const m = RECORTES.mundo, W = Math.round((m.lonMax - m.lonMin) / D_LON), H = Math.round((m.latMax - m.latMin) / D_LAT);
+  const arq = path.join(BRUTOS, `relevo_${W}x${H}.bin`);
+  const ox = (LON_MIN - m.lonMin) / D_LON, oy = (m.latMax - LAT_MAX) / D_LAT;
+  const encaixa = Math.abs(ox - Math.round(ox)) < 1e-6 && Math.abs(oy - Math.round(oy)) < 1e-6 &&
+    ox >= 0 && oy >= 0 && Math.round(ox) + LARGURA <= W && Math.round(oy) + ALTURA <= H;
+  if (NOME_RECORTE === "mundo" || !encaixa || !fs.existsSync(arq) || fs.statSync(arq).size !== W * H * 2) return false;
+  etapa(`  relevo: recortando do relevo do mundo`);
+  const de = fs.openSync(arq, "r"), parcial = GUARDADO + ".parcial", para = fs.openSync(parcial, "w");
+  const linha = Buffer.allocUnsafeSlow(BYTES_LINHA);
+  for (let y = 0; y < ALTURA; y++) {
+    fs.readSync(de, linha, 0, BYTES_LINHA, ((Math.round(oy) + y) * W + Math.round(ox)) * 2);
+    fs.writeSync(para, linha, 0, BYTES_LINHA, y * BYTES_LINHA);
+  }
+  fs.closeSync(de); fs.closeSync(para);
+  fs.renameSync(parcial, GUARDADO);
+  return true;
+}
+
+/** Altitudes (m; negativa no fundo do mar) das linhas [y0, y1), linha após linha. */
+export function lerLinhas(y0, y1) {
+  leitura ??= fs.openSync(GUARDADO, "r");
+  const b = Buffer.allocUnsafeSlow((y1 - y0) * BYTES_LINHA);
+  for (let lido = 0; lido < b.length;) lido += fs.readSync(leitura, b, lido, b.length - lido, y0 * BYTES_LINHA + lido);
+  return new Int16Array(b.buffer, b.byteOffset, b.length / 2);
+}
+
+function reprojetar(inicio, gravarLinha) {
+  const alt = new Int16Array(LARGURA), bytes = Buffer.from(alt.buffer);
   const X0 = lonParaX(LON_MIN), nx = lonParaX(LON_MAX) - X0 + 1;
   const largFaixa = nx * 256, total = 256 * 2 ** ZOOM;
   const faixas = new Map();
@@ -34,7 +76,7 @@ function reprojetar() {
   };
   const colX = new Float64Array(LARGURA);
   for (let x = 0; x < LARGURA; x++) colX[x] = (lonDeX(x) + 180) / 360 * total - 0.5 - X0 * 256;
-  for (let y = 0; y < ALTURA; y++) {
+  for (let y = inicio; y < ALTURA; y++) {
     const r = latDeY(y) * Math.PI / 180;
     const Y = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * total - 0.5;
     const y0 = Math.floor(Y), ty = Y - y0;
@@ -43,11 +85,11 @@ function reprojetar() {
     for (let x = 0; x < LARGURA; x++) {
       const x0 = Math.floor(colX[x]), tx = colX[x] - x0;
       const v = (fa[la + x0] * (1 - tx) + fa[la + x0 + 1] * tx) * (1 - ty) + (fb[lb + x0] * (1 - tx) + fb[lb + x0 + 1] * tx) * ty;
-      alt[y * LARGURA + x] = Math.round(v);
+      alt[x] = Math.round(v);
     }
+    gravarLinha(y, bytes);
     if (y % 4000 === 0) etapa(`  relevo: linha ${y} de ${ALTURA}`);
   }
-  return alt;
 }
 
 // Uma faixa horizontal de pedaços de relevo, já em metros.

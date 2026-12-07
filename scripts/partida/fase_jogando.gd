@@ -16,12 +16,12 @@ var _aviso := ""
 
 func _ready() -> void:
 	Territorio.crescimento_terminou.connect(_ao_terminar_crescimento)
-	_ligar(false)
+	ligar(false)
 
 
 func iniciar(jogador: Reino) -> void:
 	_jogador = jogador
-	_ligar(true)
+	ligar(true)
 
 
 func conquistar(c: Vector2i) -> void:
@@ -49,8 +49,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 
 func _ao_terminar_crescimento(cr: Crescimento) -> void:
-	if cr.estado == Crescimento.Fim.SEM_DINHEIRO:
-		_aviso = "Parou: dinheiro insuficiente!"
+	if cr.estado == Crescimento.Fim.SEM_OURO:
+		_aviso = "Parou: ouro insuficiente!"
 	elif cr.conquistadas == 0:
 		_aviso = "Não há terra livre para crescer aqui."
 	_descrever(_celula)
@@ -68,6 +68,7 @@ func _descrever(c: Vector2i) -> void:
 	_info.texto_extra = "\n".join(linhas)
 
 
-func _ligar(ligado: bool) -> void:
+## Liga ou desliga os cliques no mapa (desligado enquanto põe uma plaquinha).
+func ligar(ligado: bool) -> void:
 	set_process(ligado)
 	set_process_unhandled_input(ligado)

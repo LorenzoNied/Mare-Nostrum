@@ -1,6 +1,7 @@
 // =====================================================================
 // baixar_relevo.mjs — baixa os pedaços de relevo ("Terrain Tiles",
-// formato terrarium, zoom 10) que cobrem o mapa. Roda uma vez.
+// formato terrarium, zoom 10) que cobrem o mapa (o recorte de grade.mjs).
+// Roda uma vez.
 // Fonte: AWS Open Data, https://registry.opendata.aws/terrain-tiles/
 // Pula os arquivos que já existem, então pode ser rodado de novo.
 // Uso:  node tools/baixar_relevo.mjs
@@ -8,12 +9,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LAT_MAX, LAT_MIN, LON_MAX, LON_MIN, NOME_RECORTE } from "./gerador/grade.mjs";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 export const ZOOM = 10;
 export const PASTA_RELEVO = path.join(AQUI, "dados_brutos", "terrarium");
 const BASE = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium";
-const LON_MIN = -10, LON_MAX = 42, LAT_MIN = 27, LAT_MAX = 48;
 const SIMULTANEOS = 24;
 
 export const lonParaX = (lon, z = ZOOM) => Math.floor((lon + 180) / 360 * 2 ** z);
@@ -42,10 +43,12 @@ async function baixar(x, y) {
 }
 
 async function principal() {
+  fs.mkdirSync(PASTA_RELEVO, { recursive: true });
+  fs.writeFileSync(path.join(PASTA_RELEVO, "..", ".gdignore"), ""); // o Godot ignora esta pasta
   const lista = [];
   for (let x = lonParaX(LON_MIN); x <= lonParaX(LON_MAX); x++)
     for (let y = latParaY(LAT_MAX); y <= latParaY(LAT_MIN); y++) lista.push([x, y]);
-  console.log(`${lista.length} pedaços de relevo para conferir/baixar...`);
+  console.log(`Recorte ${NOME_RECORTE}: ${lista.length} pedaços de relevo para conferir/baixar...`);
   let feitos = 0, bytes = 0, k = 0;
   const falhas = [];
   const t0 = Date.now();

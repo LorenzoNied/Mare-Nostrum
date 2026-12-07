@@ -1,0 +1,3086 @@
+{
+ "reducao": 16,
+ "largura": 3462,
+ "altura": 1746,
+ "regioes": [
+  {
+   "nome": "Galécia",
+   "x": 9528,
+   "y": 13272
+  },
+  {
+   "nome": "Lusitânia",
+   "x": 9192,
+   "y": 15160
+  },
+  {
+   "nome": "Celtibéria",
+   "x": 11304,
+   "y": 14648
+  },
+  {
+   "nome": "Vascônia",
+   "x": 11640,
+   "y": 13208
+  },
+  {
+   "nome": "Ibéria Oriental",
+   "x": 12792,
+   "y": 14744
+  },
+  {
+   "nome": "Turdetânia",
+   "x": 10248,
+   "y": 16248
+  },
+  {
+   "nome": "Gália Narbonense",
+   "x": 15000,
+   "y": 12200
+  },
+  {
+   "nome": "Aquitânia",
+   "x": 12840,
+   "y": 11784
+  },
+  {
+   "nome": "Arvérnia",
+   "x": 14152,
+   "y": 11400
+  },
+  {
+   "nome": "Gália Céltica",
+   "x": 14152,
+   "y": 10136
+  },
+  {
+   "nome": "Armórica",
+   "x": 12040,
+   "y": 9736
+  },
+  {
+   "nome": "Gália Bélgica",
+   "x": 15160,
+   "y": 8888
+  },
+  {
+   "nome": "Helvécia",
+   "x": 16488,
+   "y": 10392
+  },
+  {
+   "nome": "Britânia",
+   "x": 11944,
+   "y": 7208
+  },
+  {
+   "nome": "Caledônia",
+   "x": 10744,
+   "y": 4440
+  },
+  {
+   "nome": "Hibérnia",
+   "x": 8888,
+   "y": 6552
+  },
+  {
+   "nome": "Germânia Inferior",
+   "x": 16696,
+   "y": 7768
+  },
+  {
+   "nome": "Germânia do Norte",
+   "x": 17784,
+   "y": 5896
+  },
+  {
+   "nome": "Suévia",
+   "x": 20392,
+   "y": 7960
+  },
+  {
+   "nome": "Escandinávia",
+   "x": 18808,
+   "y": 2392
+  },
+  {
+   "nome": "Gália Cisalpina",
+   "x": 17880,
+   "y": 11448
+  },
+  {
+   "nome": "Ligúria",
+   "x": 17384,
+   "y": 12168
+  },
+  {
+   "nome": "Etrúria e Úmbria",
+   "x": 18776,
+   "y": 12920
+  },
+  {
+   "nome": "Lácio e Campânia",
+   "x": 19416,
+   "y": 13880
+  },
+  {
+   "nome": "Sâmnio e Apúlia",
+   "x": 20424,
+   "y": 14072
+  },
+  {
+   "nome": "Magna Grécia",
+   "x": 20840,
+   "y": 15080
+  },
+  {
+   "nome": "Sicília",
+   "x": 19768,
+   "y": 16392
+  },
+  {
+   "nome": "Ilhas Tirrenas",
+   "x": 17256,
+   "y": 14472
+  },
+  {
+   "nome": "Récia e Nórico",
+   "x": 18648,
+   "y": 10168
+  },
+  {
+   "nome": "Panônia",
+   "x": 21672,
+   "y": 10680
+  },
+  {
+   "nome": "Ilíria",
+   "x": 22184,
+   "y": 13016
+  },
+  {
+   "nome": "África",
+   "x": 18616,
+   "y": 20088
+  },
+  {
+   "nome": "Numídia",
+   "x": 15032,
+   "y": 18152
+  },
+  {
+   "nome": "Mauritânia",
+   "x": 9560,
+   "y": 21512
+  },
+  {
+   "nome": "Deserto Líbio",
+   "x": 17224,
+   "y": 23096
+  },
+  {
+   "nome": "Dácia",
+   "x": 24968,
+   "y": 10680
+  },
+  {
+   "nome": "Mésia e Trácia",
+   "x": 25112,
+   "y": 13128
+  },
+  {
+   "nome": "Macedônia",
+   "x": 23784,
+   "y": 14312
+  },
+  {
+   "nome": "Epiro e Etólia",
+   "x": 23032,
+   "y": 15192
+  },
+  {
+   "nome": "Hélade",
+   "x": 23976,
+   "y": 16104
+  },
+  {
+   "nome": "Egeu",
+   "x": 26616,
+   "y": 17336
+  },
+  {
+   "nome": "Cítia",
+   "x": 30088,
+   "y": 10360
+  },
+  {
+   "nome": "Sarmácia",
+   "x": 37800,
+   "y": 9272
+  },
+  {
+   "nome": "Cítia do Norte",
+   "x": 30504,
+   "y": 5112
+  },
+  {
+   "nome": "Báltico",
+   "x": 24872,
+   "y": 4328
+  },
+  {
+   "nome": "Ásia",
+   "x": 26712,
+   "y": 15896
+  },
+  {
+   "nome": "Bitínia e Paflagônia",
+   "x": 28472,
+   "y": 14328
+  },
+  {
+   "nome": "Frígia e Galácia",
+   "x": 28744,
+   "y": 15560
+  },
+  {
+   "nome": "Capadócia e Ponto",
+   "x": 30856,
+   "y": 15560
+  },
+  {
+   "nome": "Armênia",
+   "x": 33896,
+   "y": 15256
+  },
+  {
+   "nome": "Cáucaso",
+   "x": 35096,
+   "y": 13528
+  },
+  {
+   "nome": "Síria",
+   "x": 31800,
+   "y": 17816
+  },
+  {
+   "nome": "Fenícia",
+   "x": 30456,
+   "y": 18584
+  },
+  {
+   "nome": "Judeia",
+   "x": 30120,
+   "y": 19896
+  },
+  {
+   "nome": "Nabateia",
+   "x": 31112,
+   "y": 20936
+  },
+  {
+   "nome": "Arábia",
+   "x": 35752,
+   "y": 24872
+  },
+  {
+   "nome": "Egito",
+   "x": 28536,
+   "y": 24056
+  },
+  {
+   "nome": "Cirenaica",
+   "x": 24840,
+   "y": 23160
+  },
+  {
+   "nome": "Mesopotâmia",
+   "x": 34504,
+   "y": 19384
+  },
+  {
+   "nome": "Média",
+   "x": 36648,
+   "y": 17416
+  },
+  {
+   "nome": "Elam",
+   "x": 37224,
+   "y": 20088
+  },
+  {
+   "nome": "Pérsis",
+   "x": 39992,
+   "y": 21352
+  },
+  {
+   "nome": "Pártia",
+   "x": 41192,
+   "y": 16184
+  },
+  {
+   "nome": "Ária e Drangiana",
+   "x": 43864,
+   "y": 20488
+  },
+  {
+   "nome": "Bactriana",
+   "x": 46280,
+   "y": 17016
+  },
+  {
+   "nome": "Índia do Noroeste",
+   "x": 48296,
+   "y": 20952
+  },
+  {
+   "nome": "Índia do Norte",
+   "x": 51704,
+   "y": 24024
+  }
+ ],
+ "estados": [
+  {
+   "nome": "Galaicos Lucenses",
+   "regiao": 0,
+   "x": 9064,
+   "y": 13032
+  },
+  {
+   "nome": "Galaicos Bracarenses",
+   "regiao": 0,
+   "x": 8728,
+   "y": 13848
+  },
+  {
+   "nome": "Ástures",
+   "regiao": 0,
+   "x": 9848,
+   "y": 13160
+  },
+  {
+   "nome": "Cântabros",
+   "regiao": 0,
+   "x": 10744,
+   "y": 12984
+  },
+  {
+   "nome": "Lusitanos",
+   "regiao": 1,
+   "x": 9064,
+   "y": 14776
+  },
+  {
+   "nome": "Vetões",
+   "regiao": 1,
+   "x": 9848,
+   "y": 14520
+  },
+  {
+   "nome": "Célticos",
+   "regiao": 1,
+   "x": 8968,
+   "y": 16024
+  },
+  {
+   "nome": "Cónios",
+   "regiao": 1,
+   "x": 8776,
+   "y": 16568
+  },
+  {
+   "nome": "Túrdulos Velhos",
+   "regiao": 1,
+   "x": 8616,
+   "y": 14280
+  },
+  {
+   "nome": "Vaceus",
+   "regiao": 2,
+   "x": 10488,
+   "y": 13848
+  },
+  {
+   "nome": "Arévacos",
+   "regiao": 2,
+   "x": 11528,
+   "y": 13912
+  },
+  {
+   "nome": "Carpetanos",
+   "regiao": 2,
+   "x": 10984,
+   "y": 14840
+  },
+  {
+   "nome": "Celtiberos",
+   "regiao": 2,
+   "x": 11976,
+   "y": 14216
+  },
+  {
+   "nome": "Oretanos",
+   "regiao": 2,
+   "x": 11176,
+   "y": 15704
+  },
+  {
+   "nome": "Olcades",
+   "regiao": 2,
+   "x": 11720,
+   "y": 15144
+  },
+  {
+   "nome": "Vascões",
+   "regiao": 3,
+   "x": 11976,
+   "y": 13160
+  },
+  {
+   "nome": "Autrigões",
+   "regiao": 3,
+   "x": 11128,
+   "y": 13096
+  },
+  {
+   "nome": "Várdulos",
+   "regiao": 3,
+   "x": 11672,
+   "y": 12920
+  },
+  {
+   "nome": "Berões",
+   "regiao": 3,
+   "x": 11528,
+   "y": 13416
+  },
+  {
+   "nome": "Ilergetes",
+   "regiao": 4,
+   "x": 13208,
+   "y": 13784
+  },
+  {
+   "nome": "Laietanos",
+   "regiao": 4,
+   "x": 13848,
+   "y": 13912
+  },
+  {
+   "nome": "Indigetes",
+   "regiao": 4,
+   "x": 14232,
+   "y": 13528
+  },
+  {
+   "nome": "Edetanos",
+   "regiao": 4,
+   "x": 12520,
+   "y": 15032
+  },
+  {
+   "nome": "Contestanos",
+   "regiao": 4,
+   "x": 12520,
+   "y": 15832
+  },
+  {
+   "nome": "Bastetanos",
+   "regiao": 4,
+   "x": 11528,
+   "y": 16520
+  },
+  {
+   "nome": "Ilhas Baleares",
+   "regiao": 4,
+   "x": 14232,
+   "y": 15144
+  },
+  {
+   "nome": "Pitiusas",
+   "regiao": 4,
+   "x": 13496,
+   "y": 15544
+  },
+  {
+   "nome": "Turdetanos",
+   "regiao": 5,
+   "x": 9896,
+   "y": 16520
+  },
+  {
+   "nome": "Túrdulos",
+   "regiao": 5,
+   "x": 10440,
+   "y": 16200
+  },
+  {
+   "nome": "Gadir",
+   "regiao": 5,
+   "x": 9848,
+   "y": 17016
+  },
+  {
+   "nome": "Bástulos",
+   "regiao": 5,
+   "x": 10648,
+   "y": 16888
+  },
+  {
+   "nome": "Volcas Tectósages",
+   "regiao": 6,
+   "x": 13640,
+   "y": 12728
+  },
+  {
+   "nome": "Volcas Arecômicos",
+   "regiao": 6,
+   "x": 14824,
+   "y": 12472
+  },
+  {
+   "nome": "Salúvios",
+   "regiao": 6,
+   "x": 15560,
+   "y": 12664
+  },
+  {
+   "nome": "Massália",
+   "regiao": 6,
+   "x": 15464,
+   "y": 12856
+  },
+  {
+   "nome": "Vocôncios",
+   "regiao": 6,
+   "x": 15464,
+   "y": 12168
+  },
+  {
+   "nome": "Alóbroges",
+   "regiao": 6,
+   "x": 15720,
+   "y": 11544
+  },
+  {
+   "nome": "Hélvios",
+   "regiao": 6,
+   "x": 14968,
+   "y": 11976
+  },
+  {
+   "nome": "Aquitanos",
+   "regiao": 7,
+   "x": 12568,
+   "y": 12600
+  },
+  {
+   "nome": "Tarbelos",
+   "regiao": 7,
+   "x": 12216,
+   "y": 12792
+  },
+  {
+   "nome": "Bitúriges Víviscos",
+   "regiao": 7,
+   "x": 12520,
+   "y": 11928
+  },
+  {
+   "nome": "Pétrocoros",
+   "regiao": 7,
+   "x": 13160,
+   "y": 11672
+  },
+  {
+   "nome": "Lemovices",
+   "regiao": 7,
+   "x": 13448,
+   "y": 11304
+  },
+  {
+   "nome": "Pictões",
+   "regiao": 7,
+   "x": 12808,
+   "y": 10808
+  },
+  {
+   "nome": "Santões",
+   "regiao": 7,
+   "x": 12520,
+   "y": 11368
+  },
+  {
+   "nome": "Arvernos",
+   "regiao": 8,
+   "x": 14328,
+   "y": 11368
+  },
+  {
+   "nome": "Bitúriges Cubos",
+   "regiao": 8,
+   "x": 13992,
+   "y": 10488
+  },
+  {
+   "nome": "Cadurcos",
+   "regiao": 8,
+   "x": 13544,
+   "y": 12104
+  },
+  {
+   "nome": "Rutenos",
+   "regiao": 8,
+   "x": 14088,
+   "y": 12232
+  },
+  {
+   "nome": "Gábalos",
+   "regiao": 8,
+   "x": 14536,
+   "y": 12104
+  },
+  {
+   "nome": "Vélavos",
+   "regiao": 8,
+   "x": 14728,
+   "y": 11736
+  },
+  {
+   "nome": "Éduos",
+   "regiao": 9,
+   "x": 14824,
+   "y": 10616
+  },
+  {
+   "nome": "Sênones",
+   "regiao": 9,
+   "x": 14440,
+   "y": 9816
+  },
+  {
+   "nome": "Carnutos",
+   "regiao": 9,
+   "x": 13544,
+   "y": 9928
+  },
+  {
+   "nome": "Túronos",
+   "regiao": 9,
+   "x": 13160,
+   "y": 10312
+  },
+  {
+   "nome": "Andecavos",
+   "regiao": 9,
+   "x": 12568,
+   "y": 10248
+  },
+  {
+   "nome": "Parísios",
+   "regiao": 9,
+   "x": 13960,
+   "y": 9416
+  },
+  {
+   "nome": "Segusiavos",
+   "regiao": 9,
+   "x": 14920,
+   "y": 11304
+  },
+  {
+   "nome": "Lingões",
+   "regiao": 9,
+   "x": 15416,
+   "y": 10056
+  },
+  {
+   "nome": "Vênetos",
+   "regiao": 10,
+   "x": 11432,
+   "y": 10120
+  },
+  {
+   "nome": "Osismos",
+   "regiao": 10,
+   "x": 10744,
+   "y": 9752
+  },
+  {
+   "nome": "Coriosolitas",
+   "regiao": 10,
+   "x": 11672,
+   "y": 9688
+  },
+  {
+   "nome": "Redões",
+   "regiao": 10,
+   "x": 11976,
+   "y": 9880
+  },
+  {
+   "nome": "Namnetes",
+   "regiao": 10,
+   "x": 12024,
+   "y": 10376
+  },
+  {
+   "nome": "Unelos",
+   "regiao": 10,
+   "x": 12168,
+   "y": 9128
+  },
+  {
+   "nome": "Lexóvios",
+   "regiao": 10,
+   "x": 12904,
+   "y": 9192
+  },
+  {
+   "nome": "Belóvacos",
+   "regiao": 11,
+   "x": 13848,
+   "y": 9064
+  },
+  {
+   "nome": "Suessiões",
+   "regiao": 11,
+   "x": 14440,
+   "y": 9064
+  },
+  {
+   "nome": "Remos",
+   "regiao": 11,
+   "x": 14776,
+   "y": 9128
+  },
+  {
+   "nome": "Ambianos",
+   "regiao": 11,
+   "x": 13944,
+   "y": 8760
+  },
+  {
+   "nome": "Atrébates",
+   "regiao": 11,
+   "x": 14184,
+   "y": 8504
+  },
+  {
+   "nome": "Nérvios",
+   "regiao": 11,
+   "x": 14728,
+   "y": 8440
+  },
+  {
+   "nome": "Menápios",
+   "regiao": 11,
+   "x": 14536,
+   "y": 8008
+  },
+  {
+   "nome": "Tréveros",
+   "regiao": 11,
+   "x": 16056,
+   "y": 8856
+  },
+  {
+   "nome": "Mediomátricos",
+   "regiao": 11,
+   "x": 15864,
+   "y": 9256
+  },
+  {
+   "nome": "Leucos",
+   "regiao": 11,
+   "x": 15720,
+   "y": 9560
+  },
+  {
+   "nome": "Sequanos",
+   "regiao": 12,
+   "x": 15768,
+   "y": 10440
+  },
+  {
+   "nome": "Helvécios",
+   "regiao": 12,
+   "x": 16456,
+   "y": 10616
+  },
+  {
+   "nome": "Ráuracos",
+   "regiao": 12,
+   "x": 16552,
+   "y": 10248
+  },
+  {
+   "nome": "Cantíacos",
+   "regiao": 13,
+   "x": 13256,
+   "y": 7944
+  },
+  {
+   "nome": "Trinovantes",
+   "regiao": 13,
+   "x": 13256,
+   "y": 7512
+  },
+  {
+   "nome": "Icenos",
+   "regiao": 13,
+   "x": 13256,
+   "y": 7080
+  },
+  {
+   "nome": "Catuvelaunos",
+   "regiao": 13,
+   "x": 12616,
+   "y": 7512
+  },
+  {
+   "nome": "Atrébates Britânicos",
+   "regiao": 13,
+   "x": 12216,
+   "y": 7880
+  },
+  {
+   "nome": "Belgas Britânicos",
+   "regiao": 13,
+   "x": 11928,
+   "y": 8008
+  },
+  {
+   "nome": "Durótriges",
+   "regiao": 13,
+   "x": 11624,
+   "y": 8200
+  },
+  {
+   "nome": "Dumnônios",
+   "regiao": 13,
+   "x": 10744,
+   "y": 8392
+  },
+  {
+   "nome": "Dobunos",
+   "regiao": 13,
+   "x": 11768,
+   "y": 7576
+  },
+  {
+   "nome": "Silures",
+   "regiao": 13,
+   "x": 11240,
+   "y": 7640
+  },
+  {
+   "nome": "Ordovices",
+   "regiao": 13,
+   "x": 10936,
+   "y": 6888
+  },
+  {
+   "nome": "Corieltauvos",
+   "regiao": 13,
+   "x": 12264,
+   "y": 6952
+  },
+  {
+   "nome": "Cornóvios",
+   "regiao": 13,
+   "x": 11480,
+   "y": 7080
+  },
+  {
+   "nome": "Parísios Britânicos",
+   "regiao": 13,
+   "x": 12520,
+   "y": 6280
+  },
+  {
+   "nome": "Brigantes",
+   "regiao": 13,
+   "x": 11880,
+   "y": 6088
+  },
+  {
+   "nome": "Votadinos",
+   "regiao": 14,
+   "x": 11528,
+   "y": 5224
+  },
+  {
+   "nome": "Selgovas",
+   "regiao": 14,
+   "x": 11176,
+   "y": 5400
+  },
+  {
+   "nome": "Novantes",
+   "regiao": 14,
+   "x": 10536,
+   "y": 5592
+  },
+  {
+   "nome": "Dâmnonios",
+   "regiao": 14,
+   "x": 10696,
+   "y": 5096
+  },
+  {
+   "nome": "Caledônios",
+   "regiao": 14,
+   "x": 10744,
+   "y": 4408
+  },
+  {
+   "nome": "Vacomagos",
+   "regiao": 14,
+   "x": 11080,
+   "y": 4104
+  },
+  {
+   "nome": "Taexalos",
+   "regiao": 14,
+   "x": 11624,
+   "y": 4232
+  },
+  {
+   "nome": "Cornávios",
+   "regiao": 14,
+   "x": 11032,
+   "y": 3480
+  },
+  {
+   "nome": "Epídios",
+   "regiao": 14,
+   "x": 10104,
+   "y": 4792
+  },
+  {
+   "nome": "Darinos",
+   "regiao": 15,
+   "x": 9848,
+   "y": 5848
+  },
+  {
+   "nome": "Vênicnios",
+   "regiao": 15,
+   "x": 8920,
+   "y": 5592
+  },
+  {
+   "nome": "Erdinos",
+   "regiao": 15,
+   "x": 9128,
+   "y": 6072
+  },
+  {
+   "nome": "Eblanos",
+   "regiao": 15,
+   "x": 9608,
+   "y": 6520
+  },
+  {
+   "nome": "Autinos",
+   "regiao": 15,
+   "x": 8520,
+   "y": 6520
+  },
+  {
+   "nome": "Gangânios",
+   "regiao": 15,
+   "x": 8232,
+   "y": 6888
+  },
+  {
+   "nome": "Coríondios",
+   "regiao": 15,
+   "x": 9464,
+   "y": 7080
+  },
+  {
+   "nome": "Iuérnios",
+   "regiao": 15,
+   "x": 8376,
+   "y": 7448
+  },
+  {
+   "nome": "Batavos",
+   "regiao": 16,
+   "x": 15560,
+   "y": 7512
+  },
+  {
+   "nome": "Frísios",
+   "regiao": 16,
+   "x": 15656,
+   "y": 6712
+  },
+  {
+   "nome": "Úbios",
+   "regiao": 16,
+   "x": 16248,
+   "y": 8136
+  },
+  {
+   "nome": "Sicambros",
+   "regiao": 16,
+   "x": 16504,
+   "y": 7832
+  },
+  {
+   "nome": "Brúcteros",
+   "regiao": 16,
+   "x": 16648,
+   "y": 7448
+  },
+  {
+   "nome": "Catos",
+   "regiao": 16,
+   "x": 17384,
+   "y": 8072
+  },
+  {
+   "nome": "Queruscos",
+   "regiao": 16,
+   "x": 17432,
+   "y": 7384
+  },
+  {
+   "nome": "Caúcos",
+   "regiao": 17,
+   "x": 16824,
+   "y": 6584
+  },
+  {
+   "nome": "Saxões",
+   "regiao": 17,
+   "x": 17528,
+   "y": 6296
+  },
+  {
+   "nome": "Anglos",
+   "regiao": 17,
+   "x": 17576,
+   "y": 5848
+  },
+  {
+   "nome": "Cimbros",
+   "regiao": 17,
+   "x": 17336,
+   "y": 4600
+  },
+  {
+   "nome": "Lombardos",
+   "regiao": 17,
+   "x": 18072,
+   "y": 6712
+  },
+  {
+   "nome": "Varinos",
+   "regiao": 17,
+   "x": 18520,
+   "y": 6344
+  },
+  {
+   "nome": "Semnões",
+   "regiao": 18,
+   "x": 19352,
+   "y": 7208
+  },
+  {
+   "nome": "Hermúnduros",
+   "regiao": 18,
+   "x": 18376,
+   "y": 8328
+  },
+  {
+   "nome": "Marcomanos",
+   "regiao": 18,
+   "x": 19896,
+   "y": 8760
+  },
+  {
+   "nome": "Quados",
+   "regiao": 18,
+   "x": 21224,
+   "y": 9384
+  },
+  {
+   "nome": "Rúgios",
+   "regiao": 18,
+   "x": 19944,
+   "y": 6216
+  },
+  {
+   "nome": "Burgúndios",
+   "regiao": 18,
+   "x": 20440,
+   "y": 7336
+  },
+  {
+   "nome": "Lúgios",
+   "regiao": 18,
+   "x": 21416,
+   "y": 8072
+  },
+  {
+   "nome": "Godos",
+   "regiao": 18,
+   "x": 21960,
+   "y": 6520
+  },
+  {
+   "nome": "Danos",
+   "regiao": 19,
+   "x": 18664,
+   "y": 5288
+  },
+  {
+   "nome": "Escânia",
+   "regiao": 19,
+   "x": 19448,
+   "y": 5032
+  },
+  {
+   "nome": "Gautas",
+   "regiao": 19,
+   "x": 19448,
+   "y": 3608
+  },
+  {
+   "nome": "Suiões",
+   "regiao": 19,
+   "x": 21416,
+   "y": 2616
+  },
+  {
+   "nome": "Gotlândia",
+   "regiao": 19,
+   "x": 21912,
+   "y": 4040
+  },
+  {
+   "nome": "Nórdicos do Norte",
+   "regiao": 19,
+   "x": 20680,
+   "y": 936
+  },
+  {
+   "nome": "Nórdicos do Oeste",
+   "regiao": 19,
+   "x": 16504,
+   "y": 1864
+  },
+  {
+   "nome": "Nórdicos do Sul",
+   "regiao": 19,
+   "x": 17000,
+   "y": 3240
+  },
+  {
+   "nome": "Ínsubres",
+   "regiao": 20,
+   "x": 17336,
+   "y": 11480
+  },
+  {
+   "nome": "Cenomanos",
+   "regiao": 20,
+   "x": 17832,
+   "y": 11480
+  },
+  {
+   "nome": "Boios",
+   "regiao": 20,
+   "x": 18376,
+   "y": 12104
+  },
+  {
+   "nome": "Taurinos",
+   "regiao": 20,
+   "x": 16600,
+   "y": 11736
+  },
+  {
+   "nome": "Salassos",
+   "regiao": 20,
+   "x": 16408,
+   "y": 11368
+  },
+  {
+   "nome": "Vênetos da Itália",
+   "regiao": 20,
+   "x": 18664,
+   "y": 11544
+  },
+  {
+   "nome": "Carnos",
+   "regiao": 20,
+   "x": 19304,
+   "y": 11048
+  },
+  {
+   "nome": "Ligures Apuanos",
+   "regiao": 21,
+   "x": 17832,
+   "y": 12360
+  },
+  {
+   "nome": "Ligures Ingaunos",
+   "regiao": 21,
+   "x": 16792,
+   "y": 12360
+  },
+  {
+   "nome": "Ligures Estatielos",
+   "regiao": 21,
+   "x": 17000,
+   "y": 12040
+  },
+  {
+   "nome": "Ligures Friniates",
+   "regiao": 21,
+   "x": 18072,
+   "y": 12232
+  },
+  {
+   "nome": "Etrúria do Norte",
+   "regiao": 22,
+   "x": 18328,
+   "y": 12728
+  },
+  {
+   "nome": "Etrúria do Sul",
+   "regiao": 22,
+   "x": 18664,
+   "y": 13416
+  },
+  {
+   "nome": "Úmbria",
+   "regiao": 22,
+   "x": 19016,
+   "y": 13032
+  },
+  {
+   "nome": "Picenos",
+   "regiao": 22,
+   "x": 19400,
+   "y": 12920
+  },
+  {
+   "nome": "Sênones da Itália",
+   "regiao": 22,
+   "x": 19160,
+   "y": 12600
+  },
+  {
+   "nome": "Lácio",
+   "regiao": 23,
+   "x": 19016,
+   "y": 13784
+  },
+  {
+   "nome": "Sabinos",
+   "regiao": 23,
+   "x": 19112,
+   "y": 13480
+  },
+  {
+   "nome": "Volscos",
+   "regiao": 23,
+   "x": 19352,
+   "y": 13976
+  },
+  {
+   "nome": "Équos",
+   "regiao": 23,
+   "x": 19304,
+   "y": 13592
+  },
+  {
+   "nome": "Marsos",
+   "regiao": 23,
+   "x": 19496,
+   "y": 13688
+  },
+  {
+   "nome": "Campânia",
+   "regiao": 23,
+   "x": 19848,
+   "y": 14344
+  },
+  {
+   "nome": "Sâmnio",
+   "regiao": 24,
+   "x": 19992,
+   "y": 14024
+  },
+  {
+   "nome": "Frentanos",
+   "regiao": 24,
+   "x": 19992,
+   "y": 13656
+  },
+  {
+   "nome": "Vestinos",
+   "regiao": 24,
+   "x": 19656,
+   "y": 13480
+  },
+  {
+   "nome": "Dáunios",
+   "regiao": 24,
+   "x": 20488,
+   "y": 14024
+  },
+  {
+   "nome": "Peucécios",
+   "regiao": 24,
+   "x": 21032,
+   "y": 14280
+  },
+  {
+   "nome": "Messápios",
+   "regiao": 24,
+   "x": 21672,
+   "y": 14712
+  },
+  {
+   "nome": "Lucânia",
+   "regiao": 25,
+   "x": 20632,
+   "y": 14648
+  },
+  {
+   "nome": "Posidônia",
+   "regiao": 25,
+   "x": 20248,
+   "y": 14648
+  },
+  {
+   "nome": "Tarento",
+   "regiao": 25,
+   "x": 21208,
+   "y": 14568
+  },
+  {
+   "nome": "Brútios",
+   "regiao": 25,
+   "x": 20840,
+   "y": 15464
+  },
+  {
+   "nome": "Siracusa",
+   "regiao": 26,
+   "x": 20200,
+   "y": 16696
+  },
+  {
+   "nome": "Sículos",
+   "regiao": 26,
+   "x": 19944,
+   "y": 16392
+  },
+  {
+   "nome": "Sicanos",
+   "regiao": 26,
+   "x": 19448,
+   "y": 16456
+  },
+  {
+   "nome": "Élimos",
+   "regiao": 26,
+   "x": 19064,
+   "y": 16200
+  },
+  {
+   "nome": "Messana",
+   "regiao": 26,
+   "x": 20392,
+   "y": 16072
+  },
+  {
+   "nome": "Ácragas",
+   "regiao": 26,
+   "x": 19496,
+   "y": 16568
+  },
+  {
+   "nome": "Córsica do Norte",
+   "regiao": 27,
+   "x": 17384,
+   "y": 13352
+  },
+  {
+   "nome": "Córsica do Sul",
+   "regiao": 27,
+   "x": 17240,
+   "y": 13784
+  },
+  {
+   "nome": "Sardenha Nurágica",
+   "regiao": 27,
+   "x": 17336,
+   "y": 14776
+  },
+  {
+   "nome": "Cáralis",
+   "regiao": 27,
+   "x": 17288,
+   "y": 15336
+  },
+  {
+   "nome": "Turris",
+   "regiao": 27,
+   "x": 17048,
+   "y": 14472
+  },
+  {
+   "nome": "Récios",
+   "regiao": 28,
+   "x": 17976,
+   "y": 10680
+  },
+  {
+   "nome": "Vindélicos",
+   "regiao": 28,
+   "x": 18168,
+   "y": 9816
+  },
+  {
+   "nome": "Camunos",
+   "regiao": 28,
+   "x": 17880,
+   "y": 11176
+  },
+  {
+   "nome": "Nóricos",
+   "regiao": 28,
+   "x": 19848,
+   "y": 10376
+  },
+  {
+   "nome": "Taúriscos",
+   "regiao": 28,
+   "x": 19944,
+   "y": 10984
+  },
+  {
+   "nome": "Boios da Panônia",
+   "regiao": 29,
+   "x": 21128,
+   "y": 9992
+  },
+  {
+   "nome": "Ázalos",
+   "regiao": 29,
+   "x": 21816,
+   "y": 10184
+  },
+  {
+   "nome": "Eraviscos",
+   "regiao": 29,
+   "x": 22120,
+   "y": 10312
+  },
+  {
+   "nome": "Panônios",
+   "regiao": 29,
+   "x": 20936,
+   "y": 11048
+  },
+  {
+   "nome": "Breucos",
+   "regiao": 29,
+   "x": 21672,
+   "y": 11672
+  },
+  {
+   "nome": "Colapianos",
+   "regiao": 29,
+   "x": 20440,
+   "y": 11544
+  },
+  {
+   "nome": "Iápodes",
+   "regiao": 29,
+   "x": 20344,
+   "y": 11928
+  },
+  {
+   "nome": "Liburnos",
+   "regiao": 30,
+   "x": 20344,
+   "y": 12296
+  },
+  {
+   "nome": "Dálmatas",
+   "regiao": 30,
+   "x": 21032,
+   "y": 12600
+  },
+  {
+   "nome": "Dáorsos",
+   "regiao": 30,
+   "x": 21624,
+   "y": 12984
+  },
+  {
+   "nome": "Ardieus",
+   "regiao": 30,
+   "x": 22168,
+   "y": 13352
+  },
+  {
+   "nome": "Autariatas",
+   "regiao": 30,
+   "x": 22408,
+   "y": 12792
+  },
+  {
+   "nome": "Dardânios",
+   "regiao": 30,
+   "x": 23240,
+   "y": 13288
+  },
+  {
+   "nome": "Taulâncios",
+   "regiao": 30,
+   "x": 22504,
+   "y": 14024
+  },
+  {
+   "nome": "Cartago",
+   "regiao": 31,
+   "x": 17832,
+   "y": 16888
+  },
+  {
+   "nome": "Bizacena",
+   "regiao": 31,
+   "x": 17976,
+   "y": 17816
+  },
+  {
+   "nome": "Gétulos do Sul",
+   "regiao": 31,
+   "x": 17000,
+   "y": 18936
+  },
+  {
+   "nome": "Tripolitânia",
+   "regiao": 31,
+   "x": 19304,
+   "y": 19496
+  },
+  {
+   "nome": "Sírtica",
+   "regiao": 31,
+   "x": 21176,
+   "y": 20616
+  },
+  {
+   "nome": "Massílios",
+   "regiao": 32,
+   "x": 16504,
+   "y": 17128
+  },
+  {
+   "nome": "Cirta",
+   "regiao": 32,
+   "x": 16056,
+   "y": 17192
+  },
+  {
+   "nome": "Musulâmios",
+   "regiao": 32,
+   "x": 16744,
+   "y": 17752
+  },
+  {
+   "nome": "Masesílios",
+   "regiao": 32,
+   "x": 14040,
+   "y": 17576
+  },
+  {
+   "nome": "Gétulos do Atlas",
+   "regiao": 32,
+   "x": 15016,
+   "y": 18616
+  },
+  {
+   "nome": "Tingitana",
+   "regiao": 33,
+   "x": 9960,
+   "y": 18008
+  },
+  {
+   "nome": "Volúbilis",
+   "regiao": 33,
+   "x": 10056,
+   "y": 18616
+  },
+  {
+   "nome": "Mauros do Atlas",
+   "regiao": 33,
+   "x": 9608,
+   "y": 19864
+  },
+  {
+   "nome": "Autololes",
+   "regiao": 33,
+   "x": 8376,
+   "y": 20792
+  },
+  {
+   "nome": "Getúlia Ocidental",
+   "regiao": 33,
+   "x": 10600,
+   "y": 20792
+  },
+  {
+   "nome": "Farúsios",
+   "regiao": 33,
+   "x": 7976,
+   "y": 21976
+  },
+  {
+   "nome": "Peroursos",
+   "regiao": 33,
+   "x": 6648,
+   "y": 23272
+  },
+  {
+   "nome": "Mauros do Oriente",
+   "regiao": 33,
+   "x": 12072,
+   "y": 18248
+  },
+  {
+   "nome": "Ilhas Afortunadas",
+   "regiao": 33,
+   "x": 5112,
+   "y": 22232
+  },
+  {
+   "nome": "Ilhas Purpurárias",
+   "regiao": 33,
+   "x": 4488,
+   "y": 19432
+  },
+  {
+   "nome": "Garamantes",
+   "regiao": 34,
+   "x": 19448,
+   "y": 23272
+  },
+  {
+   "nome": "Tassili",
+   "regiao": 34,
+   "x": 17000,
+   "y": 23832
+  },
+  {
+   "nome": "Tuat",
+   "regiao": 34,
+   "x": 12808,
+   "y": 22664
+  },
+  {
+   "nome": "Gétulos do Deserto",
+   "regiao": 34,
+   "x": 14776,
+   "y": 20792
+  },
+  {
+   "nome": "Nasamões",
+   "regiao": 34,
+   "x": 22648,
+   "y": 21416
+  },
+  {
+   "nome": "Dácios",
+   "regiao": 35,
+   "x": 24376,
+   "y": 11240
+  },
+  {
+   "nome": "Dácios do Ocidente",
+   "regiao": 35,
+   "x": 23544,
+   "y": 11176
+  },
+  {
+   "nome": "Getas",
+   "regiao": 35,
+   "x": 25560,
+   "y": 12168
+  },
+  {
+   "nome": "Carpos",
+   "regiao": 35,
+   "x": 25848,
+   "y": 10680
+  },
+  {
+   "nome": "Costobocos",
+   "regiao": 35,
+   "x": 25112,
+   "y": 9928
+  },
+  {
+   "nome": "Bastarnos",
+   "regiao": 35,
+   "x": 26488,
+   "y": 10248
+  },
+  {
+   "nome": "Tribalos",
+   "regiao": 36,
+   "x": 24376,
+   "y": 12664
+  },
+  {
+   "nome": "Mésios",
+   "regiao": 36,
+   "x": 23880,
+   "y": 12472
+  },
+  {
+   "nome": "Mésios do Leste",
+   "regiao": 36,
+   "x": 25368,
+   "y": 12792
+  },
+  {
+   "nome": "Odrísios",
+   "regiao": 36,
+   "x": 25416,
+   "y": 13528
+  },
+  {
+   "nome": "Bessos",
+   "regiao": 36,
+   "x": 24824,
+   "y": 13656
+  },
+  {
+   "nome": "Ástios",
+   "regiao": 36,
+   "x": 26200,
+   "y": 13720
+  },
+  {
+   "nome": "Apolônia Pôntica",
+   "regiao": 36,
+   "x": 26408,
+   "y": 13256
+  },
+  {
+   "nome": "Sapeus",
+   "regiao": 36,
+   "x": 25064,
+   "y": 14216
+  },
+  {
+   "nome": "Quersoneso Trácio",
+   "regiao": 36,
+   "x": 25896,
+   "y": 14648
+  },
+  {
+   "nome": "Macedônia",
+   "regiao": 37,
+   "x": 23880,
+   "y": 14472
+  },
+  {
+   "nome": "Calcídica",
+   "regiao": 37,
+   "x": 24328,
+   "y": 14712
+  },
+  {
+   "nome": "Pelagônia",
+   "regiao": 37,
+   "x": 23400,
+   "y": 14216
+  },
+  {
+   "nome": "Peônia",
+   "regiao": 37,
+   "x": 23784,
+   "y": 13912
+  },
+  {
+   "nome": "Tessália",
+   "regiao": 37,
+   "x": 23736,
+   "y": 15208
+  },
+  {
+   "nome": "Molossos",
+   "regiao": 38,
+   "x": 23048,
+   "y": 15144
+  },
+  {
+   "nome": "Caônios",
+   "regiao": 38,
+   "x": 22760,
+   "y": 14904
+  },
+  {
+   "nome": "Etólia",
+   "regiao": 38,
+   "x": 23448,
+   "y": 15704
+  },
+  {
+   "nome": "Acarnânia",
+   "regiao": 38,
+   "x": 23192,
+   "y": 15640
+  },
+  {
+   "nome": "Córcira",
+   "regiao": 38,
+   "x": 22600,
+   "y": 15144
+  },
+  {
+   "nome": "Ática",
+   "regiao": 39,
+   "x": 24520,
+   "y": 16072
+  },
+  {
+   "nome": "Beócia",
+   "regiao": 39,
+   "x": 24232,
+   "y": 15896
+  },
+  {
+   "nome": "Fócida e Lócrida",
+   "regiao": 39,
+   "x": 23880,
+   "y": 15768
+  },
+  {
+   "nome": "Eubeia",
+   "regiao": 39,
+   "x": 24520,
+   "y": 15768
+  },
+  {
+   "nome": "Corinto e Argólida",
+   "regiao": 39,
+   "x": 24040,
+   "y": 16328
+  },
+  {
+   "nome": "Lacônia",
+   "regiao": 39,
+   "x": 23832,
+   "y": 16760
+  },
+  {
+   "nome": "Messênia",
+   "regiao": 39,
+   "x": 23592,
+   "y": 16696
+  },
+  {
+   "nome": "Arcádia",
+   "regiao": 39,
+   "x": 23736,
+   "y": 16392
+  },
+  {
+   "nome": "Élida e Acaia",
+   "regiao": 39,
+   "x": 23448,
+   "y": 16200
+  },
+  {
+   "nome": "Creta Ocidental",
+   "regiao": 40,
+   "x": 24568,
+   "y": 17752
+  },
+  {
+   "nome": "Creta Oriental",
+   "regiao": 40,
+   "x": 25416,
+   "y": 17944
+  },
+  {
+   "nome": "Cíclades",
+   "regiao": 40,
+   "x": 25208,
+   "y": 16696
+  },
+  {
+   "nome": "Rodes",
+   "regiao": 40,
+   "x": 26600,
+   "y": 17256
+  },
+  {
+   "nome": "Lesbos",
+   "regiao": 40,
+   "x": 25752,
+   "y": 15400
+  },
+  {
+   "nome": "Quios e Samos",
+   "regiao": 40,
+   "x": 25960,
+   "y": 16248
+  },
+  {
+   "nome": "Chipre",
+   "regiao": 40,
+   "x": 29160,
+   "y": 18008
+  },
+  {
+   "nome": "Táurica",
+   "regiao": 41,
+   "x": 29640,
+   "y": 11800
+  },
+  {
+   "nome": "Bósforo",
+   "regiao": 41,
+   "x": 30728,
+   "y": 11608
+  },
+  {
+   "nome": "Citas Reais",
+   "regiao": 41,
+   "x": 29544,
+   "y": 10680
+  },
+  {
+   "nome": "Citas Lavradores",
+   "regiao": 41,
+   "x": 28072,
+   "y": 9624
+  },
+  {
+   "nome": "Ólbia",
+   "regiao": 41,
+   "x": 28520,
+   "y": 10680
+  },
+  {
+   "nome": "Tiragetas",
+   "regiao": 41,
+   "x": 27480,
+   "y": 10680
+  },
+  {
+   "nome": "Roxolanos",
+   "regiao": 41,
+   "x": 30776,
+   "y": 9928
+  },
+  {
+   "nome": "Meótidas",
+   "regiao": 41,
+   "x": 31768,
+   "y": 11480
+  },
+  {
+   "nome": "Siracos",
+   "regiao": 41,
+   "x": 33000,
+   "y": 11928
+  },
+  {
+   "nome": "Sauromatas",
+   "regiao": 42,
+   "x": 34472,
+   "y": 10376
+  },
+  {
+   "nome": "Aorsos",
+   "regiao": 42,
+   "x": 35704,
+   "y": 11304
+  },
+  {
+   "nome": "Sármatas do Volga",
+   "regiao": 42,
+   "x": 35704,
+   "y": 8392
+  },
+  {
+   "nome": "Sármatas do Iaique",
+   "regiao": 42,
+   "x": 38168,
+   "y": 9000
+  },
+  {
+   "nome": "Dahas do Norte",
+   "regiao": 42,
+   "x": 39144,
+   "y": 12424
+  },
+  {
+   "nome": "Massagetas",
+   "regiao": 42,
+   "x": 40872,
+   "y": 12104
+  },
+  {
+   "nome": "Neuros",
+   "regiao": 43,
+   "x": 26104,
+   "y": 7576
+  },
+  {
+   "nome": "Andrófagos",
+   "regiao": 43,
+   "x": 28312,
+   "y": 5896
+  },
+  {
+   "nome": "Melanclenos",
+   "regiao": 43,
+   "x": 30776,
+   "y": 7144
+  },
+  {
+   "nome": "Budinos",
+   "regiao": 43,
+   "x": 33000,
+   "y": 7144
+  },
+  {
+   "nome": "Gelonos",
+   "regiao": 43,
+   "x": 31512,
+   "y": 8696
+  },
+  {
+   "nome": "Tissagetas",
+   "regiao": 43,
+   "x": 33000,
+   "y": 4040
+  },
+  {
+   "nome": "Hiperbóreos",
+   "regiao": 43,
+   "x": 30040,
+   "y": 1560
+  },
+  {
+   "nome": "Fenos do Leste",
+   "regiao": 43,
+   "x": 28088,
+   "y": 1240
+  },
+  {
+   "nome": "Vênedos",
+   "regiao": 44,
+   "x": 23144,
+   "y": 7272
+  },
+  {
+   "nome": "Estios",
+   "regiao": 44,
+   "x": 23144,
+   "y": 5784
+  },
+  {
+   "nome": "Galíndios",
+   "regiao": 44,
+   "x": 23640,
+   "y": 6344
+  },
+  {
+   "nome": "Curônios",
+   "regiao": 44,
+   "x": 23544,
+   "y": 4472
+  },
+  {
+   "nome": "Livônios",
+   "regiao": 44,
+   "x": 25016,
+   "y": 4104
+  },
+  {
+   "nome": "Estônios",
+   "regiao": 44,
+   "x": 25368,
+   "y": 3240
+  },
+  {
+   "nome": "Fenos",
+   "regiao": 44,
+   "x": 25368,
+   "y": 1256
+  },
+  {
+   "nome": "Fenos do Oeste",
+   "regiao": 44,
+   "x": 23880,
+   "y": 1864
+  },
+  {
+   "nome": "Tróade",
+   "regiao": 45,
+   "x": 25848,
+   "y": 15080
+  },
+  {
+   "nome": "Mísia",
+   "regiao": 45,
+   "x": 26488,
+   "y": 15032
+  },
+  {
+   "nome": "Eólia",
+   "regiao": 45,
+   "x": 26104,
+   "y": 15640
+  },
+  {
+   "nome": "Jônia",
+   "regiao": 45,
+   "x": 26248,
+   "y": 16136
+  },
+  {
+   "nome": "Lídia",
+   "regiao": 45,
+   "x": 26696,
+   "y": 15768
+  },
+  {
+   "nome": "Cária",
+   "regiao": 45,
+   "x": 26600,
+   "y": 16568
+  },
+  {
+   "nome": "Lícia",
+   "regiao": 45,
+   "x": 27480,
+   "y": 17016
+  },
+  {
+   "nome": "Bitínia",
+   "regiao": 46,
+   "x": 27576,
+   "y": 14648
+  },
+  {
+   "nome": "Mariandinos",
+   "regiao": 46,
+   "x": 28360,
+   "y": 14216
+  },
+  {
+   "nome": "Paflagônia",
+   "regiao": 46,
+   "x": 29304,
+   "y": 14088
+  },
+  {
+   "nome": "Frígia",
+   "regiao": 47,
+   "x": 27816,
+   "y": 15400
+  },
+  {
+   "nome": "Tolistobógios",
+   "regiao": 47,
+   "x": 28520,
+   "y": 15144
+  },
+  {
+   "nome": "Tectósages da Galácia",
+   "regiao": 47,
+   "x": 29048,
+   "y": 14968
+  },
+  {
+   "nome": "Trocmos",
+   "regiao": 47,
+   "x": 29800,
+   "y": 15032
+  },
+  {
+   "nome": "Licaônia",
+   "regiao": 47,
+   "x": 28808,
+   "y": 16200
+  },
+  {
+   "nome": "Pisídia",
+   "regiao": 47,
+   "x": 27976,
+   "y": 16392
+  },
+  {
+   "nome": "Panfília",
+   "regiao": 47,
+   "x": 28072,
+   "y": 16792
+  },
+  {
+   "nome": "Capadócia",
+   "regiao": 48,
+   "x": 30280,
+   "y": 15768
+  },
+  {
+   "nome": "Ponto",
+   "regiao": 48,
+   "x": 30680,
+   "y": 14520
+  },
+  {
+   "nome": "Cálibes",
+   "regiao": 48,
+   "x": 32248,
+   "y": 14408
+  },
+  {
+   "nome": "Armênia Menor",
+   "regiao": 48,
+   "x": 31816,
+   "y": 15032
+  },
+  {
+   "nome": "Melitene",
+   "regiao": 48,
+   "x": 31656,
+   "y": 15896
+  },
+  {
+   "nome": "Cilícia",
+   "regiao": 48,
+   "x": 30040,
+   "y": 16760
+  },
+  {
+   "nome": "Cilícia Áspera",
+   "regiao": 48,
+   "x": 29160,
+   "y": 17064
+  },
+  {
+   "nome": "Comagena",
+   "regiao": 48,
+   "x": 31656,
+   "y": 16328
+  },
+  {
+   "nome": "Ararate",
+   "regiao": 49,
+   "x": 34712,
+   "y": 14968
+  },
+  {
+   "nome": "Sofene",
+   "regiao": 49,
+   "x": 32504,
+   "y": 15768
+  },
+  {
+   "nome": "Taraunitis",
+   "regiao": 49,
+   "x": 33240,
+   "y": 15576
+  },
+  {
+   "nome": "Vaspuracã",
+   "regiao": 49,
+   "x": 34168,
+   "y": 15832
+  },
+  {
+   "nome": "Gogarena",
+   "regiao": 49,
+   "x": 34472,
+   "y": 14152
+  },
+  {
+   "nome": "Cólquida",
+   "regiao": 50,
+   "x": 33480,
+   "y": 13528
+  },
+  {
+   "nome": "Ibéria do Cáucaso",
+   "regiao": 50,
+   "x": 34856,
+   "y": 13720
+  },
+  {
+   "nome": "Albânia do Cáucaso",
+   "regiao": 50,
+   "x": 36136,
+   "y": 14280
+  },
+  {
+   "nome": "Alanos",
+   "regiao": 50,
+   "x": 34472,
+   "y": 12664
+  },
+  {
+   "nome": "Dagestão",
+   "regiao": 50,
+   "x": 35944,
+   "y": 13160
+  },
+  {
+   "nome": "Antioquia",
+   "regiao": 51,
+   "x": 30632,
+   "y": 17256
+  },
+  {
+   "nome": "Cirréstica",
+   "regiao": 51,
+   "x": 31176,
+   "y": 17064
+  },
+  {
+   "nome": "Apamena",
+   "regiao": 51,
+   "x": 30824,
+   "y": 17752
+  },
+  {
+   "nome": "Palmira",
+   "regiao": 51,
+   "x": 31656,
+   "y": 18248
+  },
+  {
+   "nome": "Damascena",
+   "regiao": 51,
+   "x": 30680,
+   "y": 18936
+  },
+  {
+   "nome": "Itureia",
+   "regiao": 51,
+   "x": 30488,
+   "y": 18680
+  },
+  {
+   "nome": "Osroena",
+   "regiao": 51,
+   "x": 32008,
+   "y": 16696
+  },
+  {
+   "nome": "Eufrates Médio",
+   "regiao": 51,
+   "x": 32744,
+   "y": 18008
+  },
+  {
+   "nome": "Tiro",
+   "regiao": 52,
+   "x": 30168,
+   "y": 19096
+  },
+  {
+   "nome": "Sídon",
+   "regiao": 52,
+   "x": 30232,
+   "y": 18872
+  },
+  {
+   "nome": "Biblos e Berito",
+   "regiao": 52,
+   "x": 30360,
+   "y": 18616
+  },
+  {
+   "nome": "Arados",
+   "regiao": 52,
+   "x": 30504,
+   "y": 18088
+  },
+  {
+   "nome": "Galileia",
+   "regiao": 53,
+   "x": 30232,
+   "y": 19368
+  },
+  {
+   "nome": "Samaria",
+   "regiao": 53,
+   "x": 30136,
+   "y": 19704
+  },
+  {
+   "nome": "Judeia",
+   "regiao": 53,
+   "x": 30088,
+   "y": 20056
+  },
+  {
+   "nome": "Idumeia",
+   "regiao": 53,
+   "x": 30040,
+   "y": 20360
+  },
+  {
+   "nome": "Filisteia",
+   "regiao": 53,
+   "x": 29800,
+   "y": 20200
+  },
+  {
+   "nome": "Pereia",
+   "regiao": 53,
+   "x": 30376,
+   "y": 19928
+  },
+  {
+   "nome": "Decápole",
+   "regiao": 53,
+   "x": 30456,
+   "y": 19496
+  },
+  {
+   "nome": "Batanea",
+   "regiao": 53,
+   "x": 30680,
+   "y": 19304
+  },
+  {
+   "nome": "Petra",
+   "regiao": 54,
+   "x": 30264,
+   "y": 20920
+  },
+  {
+   "nome": "Moabe",
+   "regiao": 54,
+   "x": 30440,
+   "y": 20264
+  },
+  {
+   "nome": "Hauran Nabateu",
+   "regiao": 54,
+   "x": 30872,
+   "y": 19624
+  },
+  {
+   "nome": "Negueve",
+   "regiao": 54,
+   "x": 29992,
+   "y": 20728
+  },
+  {
+   "nome": "Sinai",
+   "regiao": 54,
+   "x": 29448,
+   "y": 21608
+  },
+  {
+   "nome": "Dumata",
+   "regiao": 54,
+   "x": 32456,
+   "y": 21224
+  },
+  {
+   "nome": "Tamudenos",
+   "regiao": 55,
+   "x": 31768,
+   "y": 22600
+  },
+  {
+   "nome": "Lihyanitas",
+   "regiao": 55,
+   "x": 31464,
+   "y": 23208
+  },
+  {
+   "nome": "Iatribe",
+   "regiao": 55,
+   "x": 32296,
+   "y": 24520
+  },
+  {
+   "nome": "Meca e Taife",
+   "regiao": 55,
+   "x": 32600,
+   "y": 26440
+  },
+  {
+   "nome": "Nejde",
+   "regiao": 55,
+   "x": 34712,
+   "y": 24216
+  },
+  {
+   "nome": "Quedaritas",
+   "regiao": 55,
+   "x": 33240,
+   "y": 22040
+  },
+  {
+   "nome": "Iamama",
+   "regiao": 55,
+   "x": 35752,
+   "y": 24824
+  },
+  {
+   "nome": "Gerra",
+   "regiao": 55,
+   "x": 37128,
+   "y": 23704
+  },
+  {
+   "nome": "Dilmun",
+   "regiao": 55,
+   "x": 37688,
+   "y": 23560
+  },
+  {
+   "nome": "Magã",
+   "regiao": 55,
+   "x": 40616,
+   "y": 25144
+  },
+  {
+   "nome": "Hajar",
+   "regiao": 55,
+   "x": 40184,
+   "y": 24216
+  },
+  {
+   "nome": "Rub al-Khali",
+   "regiao": 55,
+   "x": 37672,
+   "y": 26376
+  },
+  {
+   "nome": "Delta Ocidental",
+   "regiao": 56,
+   "x": 27768,
+   "y": 20552
+  },
+  {
+   "nome": "Delta Oriental",
+   "regiao": 56,
+   "x": 28360,
+   "y": 20616
+  },
+  {
+   "nome": "Alexandria",
+   "regiao": 56,
+   "x": 27512,
+   "y": 20376
+  },
+  {
+   "nome": "Mênfis",
+   "regiao": 56,
+   "x": 28168,
+   "y": 21160
+  },
+  {
+   "nome": "Faium",
+   "regiao": 56,
+   "x": 27976,
+   "y": 21544
+  },
+  {
+   "nome": "Médio Egito",
+   "regiao": 56,
+   "x": 27976,
+   "y": 22472
+  },
+  {
+   "nome": "Tebaida",
+   "regiao": 56,
+   "x": 28856,
+   "y": 23704
+  },
+  {
+   "nome": "Elefantina",
+   "regiao": 56,
+   "x": 29000,
+   "y": 24760
+  },
+  {
+   "nome": "Baixa Núbia",
+   "regiao": 56,
+   "x": 28952,
+   "y": 25944
+  },
+  {
+   "nome": "Deserto Oriental",
+   "regiao": 56,
+   "x": 29448,
+   "y": 23272
+  },
+  {
+   "nome": "Grande Oásis",
+   "regiao": 56,
+   "x": 27816,
+   "y": 23960
+  },
+  {
+   "nome": "Cirenaica",
+   "regiao": 57,
+   "x": 23544,
+   "y": 19496
+  },
+  {
+   "nome": "Marmárica",
+   "regiao": 57,
+   "x": 25368,
+   "y": 20296
+  },
+  {
+   "nome": "Amônio",
+   "regiao": 57,
+   "x": 25368,
+   "y": 21608
+  },
+  {
+   "nome": "Deserto Ocidental",
+   "regiao": 57,
+   "x": 25848,
+   "y": 23896
+  },
+  {
+   "nome": "Migdônia",
+   "regiao": 58,
+   "x": 33096,
+   "y": 16696
+  },
+  {
+   "nome": "Adiabena",
+   "regiao": 58,
+   "x": 34376,
+   "y": 17192
+  },
+  {
+   "nome": "Hatra",
+   "regiao": 58,
+   "x": 33832,
+   "y": 17624
+  },
+  {
+   "nome": "Selêucia e Ctesifonte",
+   "regiao": 58,
+   "x": 34760,
+   "y": 19176
+  },
+  {
+   "nome": "Babilônia",
+   "regiao": 58,
+   "x": 34664,
+   "y": 19560
+  },
+  {
+   "nome": "Sitacena",
+   "regiao": 58,
+   "x": 35208,
+   "y": 18744
+  },
+  {
+   "nome": "Mesena",
+   "regiao": 58,
+   "x": 36200,
+   "y": 20616
+  },
+  {
+   "nome": "Deserto da Síria",
+   "regiao": 58,
+   "x": 33240,
+   "y": 19560
+  },
+  {
+   "nome": "Média Maior",
+   "regiao": 59,
+   "x": 36680,
+   "y": 18120
+  },
+  {
+   "nome": "Média Ragiana",
+   "regiao": 59,
+   "x": 38120,
+   "y": 17624
+  },
+  {
+   "nome": "Atropatena",
+   "regiao": 59,
+   "x": 35704,
+   "y": 16392
+  },
+  {
+   "nome": "Matiena",
+   "regiao": 59,
+   "x": 35160,
+   "y": 17064
+  },
+  {
+   "nome": "Cadúsios",
+   "regiao": 59,
+   "x": 36872,
+   "y": 15864
+  },
+  {
+   "nome": "Zagros",
+   "regiao": 59,
+   "x": 36088,
+   "y": 18872
+  },
+  {
+   "nome": "Paretacena",
+   "regiao": 59,
+   "x": 37720,
+   "y": 18872
+  },
+  {
+   "nome": "Susiana",
+   "regiao": 60,
+   "x": 36584,
+   "y": 19736
+  },
+  {
+   "nome": "Elimaida",
+   "regiao": 60,
+   "x": 37128,
+   "y": 19496
+  },
+  {
+   "nome": "Uxianos",
+   "regiao": 60,
+   "x": 37576,
+   "y": 20296
+  },
+  {
+   "nome": "Pérsis",
+   "regiao": 61,
+   "x": 38808,
+   "y": 21224
+  },
+  {
+   "nome": "Gabiena",
+   "regiao": 61,
+   "x": 38264,
+   "y": 19496
+  },
+  {
+   "nome": "Costa Persa",
+   "regiao": 61,
+   "x": 37928,
+   "y": 21832
+  },
+  {
+   "nome": "Isátidas",
+   "regiao": 61,
+   "x": 39592,
+   "y": 19928
+  },
+  {
+   "nome": "Carmânia",
+   "regiao": 61,
+   "x": 40872,
+   "y": 21112
+  },
+  {
+   "nome": "Harmózia",
+   "regiao": 61,
+   "x": 40680,
+   "y": 22840
+  },
+  {
+   "nome": "Laristão",
+   "regiao": 61,
+   "x": 39400,
+   "y": 22472
+  },
+  {
+   "nome": "Pártia",
+   "regiao": 62,
+   "x": 39784,
+   "y": 17256
+  },
+  {
+   "nome": "Hircânia",
+   "regiao": 62,
+   "x": 39592,
+   "y": 16760
+  },
+  {
+   "nome": "Comisena",
+   "regiao": 62,
+   "x": 39048,
+   "y": 17624
+  },
+  {
+   "nome": "Astauena",
+   "regiao": 62,
+   "x": 41256,
+   "y": 16632
+  },
+  {
+   "nome": "Dahas",
+   "regiao": 62,
+   "x": 40376,
+   "y": 15528
+  },
+  {
+   "nome": "Margiana",
+   "regiao": 62,
+   "x": 43240,
+   "y": 16392
+  },
+  {
+   "nome": "Corásmia",
+   "regiao": 62,
+   "x": 42488,
+   "y": 14152
+  },
+  {
+   "nome": "Deserto Salgado",
+   "regiao": 62,
+   "x": 40136,
+   "y": 18616
+  },
+  {
+   "nome": "Ária",
+   "regiao": 63,
+   "x": 43432,
+   "y": 18440
+  },
+  {
+   "nome": "Drangiana",
+   "regiao": 63,
+   "x": 43080,
+   "y": 20488
+  },
+  {
+   "nome": "Aracósia",
+   "regiao": 63,
+   "x": 45160,
+   "y": 20120
+  },
+  {
+   "nome": "Gedrósia",
+   "regiao": 63,
+   "x": 43576,
+   "y": 23096
+  },
+  {
+   "nome": "Gedrósia Oriental",
+   "regiao": 63,
+   "x": 45048,
+   "y": 23272
+  },
+  {
+   "nome": "Taban",
+   "regiao": 63,
+   "x": 41848,
+   "y": 19240
+  },
+  {
+   "nome": "Bactriana",
+   "regiao": 64,
+   "x": 45736,
+   "y": 16952
+  },
+  {
+   "nome": "Sogdiana do Sul",
+   "regiao": 64,
+   "x": 45544,
+   "y": 15576
+  },
+  {
+   "nome": "Badaquexão",
+   "regiao": 64,
+   "x": 47656,
+   "y": 16888
+  },
+  {
+   "nome": "Paropamísadas",
+   "regiao": 64,
+   "x": 46872,
+   "y": 18248
+  },
+  {
+   "nome": "Tocaristão",
+   "regiao": 64,
+   "x": 46632,
+   "y": 16456
+  },
+  {
+   "nome": "Gandara",
+   "regiao": 65,
+   "x": 48152,
+   "y": 18616
+  },
+  {
+   "nome": "Taxila",
+   "regiao": 65,
+   "x": 48648,
+   "y": 18872
+  },
+  {
+   "nome": "Caxemira",
+   "regiao": 65,
+   "x": 49640,
+   "y": 18568
+  },
+  {
+   "nome": "Sacala",
+   "regiao": 65,
+   "x": 49384,
+   "y": 19864
+  },
+  {
+   "nome": "Sindo Superior",
+   "regiao": 65,
+   "x": 46536,
+   "y": 22664
+  },
+  {
+   "nome": "Sindo Inferior",
+   "regiao": 65,
+   "x": 46488,
+   "y": 24264
+  },
+  {
+   "nome": "Multã",
+   "regiao": 65,
+   "x": 48008,
+   "y": 20984
+  },
+  {
+   "nome": "Deserto de Thar",
+   "regiao": 65,
+   "x": 48008,
+   "y": 23096
+  },
+  {
+   "nome": "Curu",
+   "regiao": 66,
+   "x": 50808,
+   "y": 21784
+  },
+  {
+   "nome": "Panchala",
+   "regiao": 66,
+   "x": 51896,
+   "y": 22600
+  },
+  {
+   "nome": "Matura",
+   "regiao": 66,
+   "x": 51064,
+   "y": 22712
+  },
+  {
+   "nome": "Matsia",
+   "regiao": 66,
+   "x": 50424,
+   "y": 23032
+  },
+  {
+   "nome": "Cosala",
+   "regiao": 66,
+   "x": 53272,
+   "y": 23096
+  },
+  {
+   "nome": "Vatsa",
+   "regiao": 66,
+   "x": 53080,
+   "y": 23960
+  },
+  {
+   "nome": "Cáxi",
+   "regiao": 66,
+   "x": 53672,
+   "y": 24024
+  },
+  {
+   "nome": "Magadha",
+   "regiao": 66,
+   "x": 54696,
+   "y": 23960
+  },
+  {
+   "nome": "Videha",
+   "regiao": 66,
+   "x": 54952,
+   "y": 23208
+  },
+  {
+   "nome": "Avanti",
+   "regiao": 66,
+   "x": 50120,
+   "y": 25320
+  },
+  {
+   "nome": "Málava",
+   "regiao": 66,
+   "x": 49528,
+   "y": 24456
+  },
+  {
+   "nome": "Surastra",
+   "regiao": 66,
+   "x": 47656,
+   "y": 25880
+  },
+  {
+   "nome": "Lata",
+   "regiao": 66,
+   "x": 48744,
+   "y": 26248
+  },
+  {
+   "nome": "Chedi",
+   "regiao": 66,
+   "x": 52136,
+   "y": 24952
+  },
+  {
+   "nome": "Vidarbha",
+   "regiao": 66,
+   "x": 51448,
+   "y": 26808
+  },
+  {
+   "nome": "Anupa",
+   "regiao": 66,
+   "x": 50376,
+   "y": 26136
+  },
+  {
+   "nome": "Calinga",
+   "regiao": 66,
+   "x": 54808,
+   "y": 27064
+  },
+  {
+   "nome": "Dakshina Kosala",
+   "regiao": 66,
+   "x": 53176,
+   "y": 26376
+  }
+ ]
+}

@@ -12,7 +12,10 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 Config="*res://scripts/nucleo/config.gd"
 DadosMapa="*res://scripts/mundo/dados_mapa.gd"
+Tempo="*res://scripts/nucleo/tempo.gd"
 Territorio="*res://scripts/territorio/territorio.gd"
+Cidades="*res://scripts/cidades/cidades.gd"
+Rotas="*res://scripts/rotas/rotas.gd"
 
 [display]
 

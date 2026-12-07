@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/partida/partida.gd" id="partida"]
 [ext_resource type="Script" path="res://scripts/mundo/mapa.gd" id="mapa"]
@@ -10,6 +10,12 @@
 [ext_resource type="Script" path="res://scripts/interface/info_celula.gd" id="info"]
 [ext_resource type="Script" path="res://scripts/interface/barra_topo.gd" id="barra"]
 [ext_resource type="Script" path="res://scripts/interface/tela_inicio.gd" id="inicio"]
+[ext_resource type="Script" path="res://scripts/interface/limite_alcance.gd" id="limite"]
+[ext_resource type="Script" path="res://scripts/interface/icones_mapa.gd" id="icones"]
+[ext_resource type="Script" path="res://scripts/partida/fase_povoado.gd" id="povoado"]
+[ext_resource type="Script" path="res://scripts/interface/paineis_cidade.gd" id="paineis_cidade"]
+[ext_resource type="Script" path="res://scripts/interface/painel_fundacao.gd" id="painel_fundacao"]
+[ext_resource type="Script" path="res://scripts/interface/painel_debug.gd" id="painel_debug"]
 
 [sub_resource type="ShaderMaterial" id="material_slime"]
 shader = ExtResource("slime")
@@ -21,6 +27,10 @@ script = ExtResource("partida")
 unique_name_in_owner = true
 script = ExtResource("mapa")
 
+[node name="LimiteAlcance" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("limite")
+
 [node name="PreviaSlime" type="Sprite2D" parent="."]
 unique_name_in_owner = true
 texture_filter = 1
@@ -30,6 +40,7 @@ script = ExtResource("previa")
 
 [node name="Icones" type="Node2D" parent="."]
 unique_name_in_owner = true
+script = ExtResource("icones")
 
 [node name="Camera" type="Camera2D" parent="."]
 unique_name_in_owner = true
@@ -48,6 +59,10 @@ cancel_button_text = "Escolher outro lugar"
 unique_name_in_owner = true
 script = ExtResource("jogando")
 
+[node name="FasePovoado" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("povoado")
+
 [node name="InfoCelula" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
 script = ExtResource("info")
@@ -55,6 +70,18 @@ script = ExtResource("info")
 [node name="BarraTopo" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
 script = ExtResource("barra")
+
+[node name="PaineisCidade" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("paineis_cidade")
+
+[node name="PainelFundacao" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("painel_fundacao")
+
+[node name="PainelDebug" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("painel_debug")
 
 [node name="TelaInicio" type="CanvasLayer" parent="."]
 unique_name_in_owner = true

@@ -1,5 +1,5 @@
-# desempenho.gd — mede os quadros mais lentos ao navegar e ao escolher onde
-# nascer. Uso:  Godot --path . -s res://testes/desempenho.gd
+# desempenho.gd — mede os quadros mais lentos ao navegar, ao escolher onde
+# nascer e com um reino grande na tela. Uso:  Godot --path . -s res://testes/desempenho.gd
 extends SceneTree
 
 
@@ -23,6 +23,18 @@ func _initialize() -> void:
 	var c: Vector2i = dados.celula_de(12.5, 41.9)
 	camera.position = dados.centro(c)
 	await _medir("prévia slime", 300, func(t: float) -> void: nascer.mostrar_previa(c + Vector2i(int(t * 300), 0)))
+	# Um reino grande na tela inteira (o degradê é pintado em cada ponto dele).
+	nascer.terminar()
+	current_scene.fundar(c)
+	var territorio := root.get_node("Territorio")
+	for y in range(-250, 250):
+		for x in range(-350, 350):
+			var p := c + Vector2i(x, y)
+			if territorio.motivo_bloqueio(p, false) == "":
+				territorio.tomar(current_scene.jogador, p, 1)
+	for zoom: float in [2.4, 0.6, 0.1]:
+		camera.definir_zoom(zoom)
+		await _medir("reino grande, zoom %.1f" % zoom, 200, func(t: float) -> void: camera.position = dados.centro(c) + Vector2(t * 400.0, 0))
 	print("Memória: %d MB" % (OS.get_static_memory_usage() / 1048576))
 	quit()
 

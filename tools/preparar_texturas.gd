@@ -8,14 +8,14 @@ extends SceneTree
 
 const LADO := 64
 const ARQUIVOS := ["", "", "planicie", "delta", "litoral", "floresta", "colinas",
-	"montanha", "deserto", "deserto_profundo", "pico"]
+	"montanha", "deserto", "deserto_profundo", "pico", "tundra", "taiga", "estepe", "savana", "selva", ""]
 
 
 func _initialize() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load("res://config/balanco.cfg")
 	var chaves_cor := ["mar_medio", "lago", "planicie", "delta", "litoral", "floresta",
-		"colinas", "montanha", "deserto", "deserto_profundo", "pico"]
+		"colinas", "montanha", "deserto", "deserto_profundo", "pico", "tundra", "taiga", "estepe", "savana", "selva", "vazio"]
 	var folha := Image.create_empty(LADO, LADO * ARQUIVOS.size(), false, Image.FORMAT_RGB8)
 	for b in ARQUIVOS.size():
 		var quadro: Image

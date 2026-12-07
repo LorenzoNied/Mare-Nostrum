@@ -7,6 +7,10 @@ build/
 *.tmp
 # Mapa gerado (grande): rode "node --max-old-space-size=8192 tools/gerar_mapa.mjs"
 assets/mapa/blocos/
+assets/mapa/blocos_novos/
+assets/mapa/blocos_velhos/
 assets/mapa/*.bin.gz
 # Fotos automáticas de conferência
 tools/previas/
+# Conceitos de tela (só referência; não entram no jogo)
+assets/conceitos/

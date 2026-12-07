@@ -49,6 +49,9 @@ func _descrever(c: Vector2i) -> String:
 		return "Mare Nostrum\n(fora do mapa)"
 	var ll := DadosMapa.lon_lat(c)
 	var a := DadosMapa.amostra(c, false)
+	if a[0] == Biomas.VAZIO:
+		return "Mare Nostrum
+(fora do mapa)"
 	var altitude := DadosMapa.altitude(a)
 	var linhas: Array[String] = ["%.2f°%s  %.2f°%s" % [
 		absf(ll.y), "N" if ll.y >= 0 else "S", absf(ll.x), "L" if ll.x >= 0 else "O"]]
@@ -81,6 +84,9 @@ func _descrever_terra(c: Vector2i, a: PackedByteArray, altitude: int) -> Array[S
 		linhas.append("Local: " + ", ".join(local))
 	var reino := Territorio.reino_em(c)
 	linhas.append("Dono: " + (reino.nome if reino else "ninguém"))
+	var cidade: Cidade = Cidades.numero(reino, Territorio.donos.cidade_em(c)) if reino else null
+	if cidade:
+		linhas.append("Terras de: " + cidade.nome)
 	return linhas
 
 

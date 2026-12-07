@@ -10,11 +10,29 @@ export const SAIDA = path.join(AQUI, "..", "..", "assets", "mapa");
 const CFG = path.join(AQUI, "..", "..", "config", "balanco.cfg");
 
 // ---------------- Recorte e tamanho ------------------------------------
-export const LON_MIN = -10, LON_MAX = 42, LAT_MIN = 27, LAT_MAX = 48;
-export const LARGURA = 25600;
-export const D_LON = (LON_MAX - LON_MIN) / LARGURA;
-export const ALTURA = Math.round((LAT_MAX - LAT_MIN) / (D_LON * Math.cos((LAT_MIN + LAT_MAX) / 2 * Math.PI / 180)));
-export const D_LAT = (LAT_MAX - LAT_MIN) / ALTURA;
+// "jogo" (padrão): do Atlântico ao Himalaia, do sul do Saara ao meio da
+// Escandinávia. "mundo": de Cabo Verde ao Japão (o relevo do jogo é
+// recortado do dele, se existir). "mediterraneo": o mapa antigo, para
+// testar o gerador depressa.
+// Uso:  RECORTE=mediterraneo node tools/gerar_mapa.mjs
+// A célula tem sempre o mesmo tamanho (~179 m): graus por célula fixos,
+// quadrada na latitude PARALELO (grade retangular, como nos mapas de jogo).
+const PARALELO = 37.5;
+export const D_LON = 52 / 25600;
+export const D_LAT = D_LON * Math.cos(PARALELO * Math.PI / 180);
+// Latitude que cai numa linha exata da grade do "mundo".
+const naGradeDoMundo = (lat) => 78 - Math.round((78 - lat) / D_LAT) * D_LAT;
+export const RECORTES = {
+  jogo: { lonMin: -26, lonMax: 86.5, latMin: naGradeDoMundo(19), latMax: naGradeDoMundo(64) },
+  mundo: { lonMin: -26, lonMax: 146, latMin: -35.5, latMax: 78 },
+  mediterraneo: { lonMin: -10, lonMax: 42, latMin: 27, latMax: 48 },
+};
+export const NOME_RECORTE = process.env.RECORTE || "jogo";
+const R = RECORTES[NOME_RECORTE];
+if (!R) throw new Error(`RECORTE desconhecido: ${NOME_RECORTE} (use ${Object.keys(RECORTES).join(" ou ")})`);
+export const LON_MIN = R.lonMin, LON_MAX = R.lonMax, LAT_MIN = R.latMin, LAT_MAX = R.latMax;
+export const LARGURA = Math.round((LON_MAX - LON_MIN) / D_LON);
+export const ALTURA = Math.round((LAT_MAX - LAT_MIN) / D_LAT);
 export const N = LARGURA * ALTURA;
 export const KM_CELULA = D_LAT * 111.2;
 
@@ -29,7 +47,7 @@ export const yDeLat = (lat) => (LAT_MAX - lat) / D_LAT - 0.5;
 export const F = { TERRA: 1, RIO: 2, LAGO: 4, COSTA: 8, MARGEM: 64, EIXO: 128 };
 export const classeRio = (f) => (f >> 4) & 3;
 export const B = { MAR: 0, LAGO: 1, PLANICIE: 2, DELTA: 3, LITORAL: 4, FLORESTA: 5, COLINAS: 6, MONTANHA: 7,
-  DESERTO: 8, DESERTO_PROFUNDO: 9, PICO: 10 };
+  DESERTO: 8, DESERTO_PROFUNDO: 9, PICO: 10, TUNDRA: 11, TAIGA: 12, ESTEPE: 13, SAVANA: 14, SELVA: 15, VAZIO: 16 };
 
 // ---------------- Arquivos ---------------------------------------------
 export function lerJson(nome) {

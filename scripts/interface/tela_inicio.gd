@@ -30,9 +30,8 @@ func _ready() -> void:
 	caixa.add_theme_constant_override("separation", 10)
 	painel.add_child(caixa)
 
-	var titulo := Label.new()
-	titulo.text = "Mare Nostrum"
-	titulo.add_theme_font_size_override("font_size", 30)
+	var titulo := Estilo.titulo("Mare Nostrum")
+	titulo.add_theme_font_size_override("font_size", 34)
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caixa.add_child(titulo)
 	var sub := Label.new()
@@ -57,7 +56,7 @@ func _ready() -> void:
 		var estilo := StyleBoxFlat.new()
 		estilo.bg_color = cor
 		estilo.set_border_width_all(2)
-		estilo.border_color = Estilo.MADEIRA
+		estilo.border_color = Estilo.BRONZE
 		var marcado := estilo.duplicate() as StyleBoxFlat
 		marcado.set_border_width_all(5)
 		marcado.border_color = Color.WHITE
@@ -71,7 +70,7 @@ func _ready() -> void:
 	_escolher_cor(_botoes_cor[0], Config.cor("reino_1"))
 
 	_aviso = Label.new()
-	_aviso.add_theme_color_override("font_color", Color("#a3201a"))
+	_aviso.add_theme_color_override("font_color", Estilo.ALERTA)
 	caixa.add_child(_aviso)
 	var ok := Button.new()
 	ok.text = "Escolher onde nascer  ▸"

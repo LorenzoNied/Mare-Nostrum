@@ -2,6 +2,8 @@
 # 1024x1024 células) e guarda só os usados há pouco tempo.
 # Cada bloco é identificado por Vector3i(nível de zoom, coluna, linha).
 # Nível 0 = todas as células; cada nível seguinte tem metade do tamanho.
+# Blocos inteiros fora do mapa (bioma VAZIO) não existem no disco: são
+# montados na memória e nem viram imagem na tela (as nuvens cobrem).
 class_name BlocosMapa
 extends RefCounted
 
@@ -16,13 +18,23 @@ var _memoria := {}   # chave -> PackedByteArray (o mais antigo vem primeiro)
 var _lendo := {}     # chave -> tarefa em segundo plano
 var _lidos := {}     # chave -> PackedByteArray que a tarefa acabou de ler
 var _trava := Mutex.new()
+var _vazios := {}    # chave -> true (bloco inteiro fora do mapa)
+var _bloco_vazio := {}   # tamanho -> PackedByteArray (todas as células VAZIO)
 
 
-func _init(mapa: Vector2i, lado_bloco: int, total_niveis: int, limite: int) -> void:
+func _init(mapa: Vector2i, lado_bloco: int, total_niveis: int, limite: int, vazios: Array) -> void:
 	_mapa = mapa
 	lado = lado_bloco
 	niveis = total_niveis
 	_limite = limite
+	for nome: String in vazios:
+		var p := nome.split("_")
+		_vazios[Vector3i(int(p[0]), int(p[1]), int(p[2]))] = true
+
+
+## O bloco está todo fora do mapa?
+func vazio(chave: Vector3i) -> bool:
+	return _vazios.has(chave)
 
 
 ## Quantas células o mapa inteiro tem neste nível.
@@ -42,12 +54,12 @@ func tamanho_bloco(chave: Vector3i) -> Vector2i:
 
 
 func tem(chave: Vector3i) -> bool:
-	return _memoria.has(chave)
+	return _memoria.has(chave) or _vazios.has(chave)
 
 
 ## Começa a ler um bloco em segundo plano, sem travar o jogo.
 func pedir(chave: Vector3i) -> void:
-	if _memoria.has(chave) or _lendo.has(chave):
+	if tem(chave) or _lendo.has(chave):
 		return
 	_lendo[chave] = WorkerThreadPool.add_task(_ler_em_segundo_plano.bind(chave))
 
@@ -66,6 +78,8 @@ func recolher() -> void:
 
 ## Bytes de um bloco. Se não estiver na memória, lê na hora.
 func obter(chave: Vector3i) -> PackedByteArray:
+	if _vazios.has(chave):
+		return _so_vazio(tamanho_bloco(chave))
 	if not _memoria.has(chave):
 		_guardar(chave, _ler(chave))
 	return _memoria[chave]
@@ -78,6 +92,16 @@ func _guardar(chave: Vector3i, dados: PackedByteArray) -> void:
 			break
 		if antiga.x < niveis - 1:   # o nível mais reduzido fica sempre guardado
 			_memoria.erase(antiga)
+
+
+# Um bloco com todas as células fora do mapa (montado uma vez por tamanho).
+func _so_vazio(t: Vector2i) -> PackedByteArray:
+	if not _bloco_vazio.has(t):
+		var dados := PackedByteArray([Biomas.VAZIO, 0, 0, 128])
+		while dados.size() < t.x * t.y * 4:
+			dados.append_array(dados.slice(0, mini(dados.size(), t.x * t.y * 4 - dados.size())))
+		_bloco_vazio[t] = dados
+	return _bloco_vazio[t]
 
 
 func _ler_em_segundo_plano(chave: Vector3i) -> void:

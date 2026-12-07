@@ -1,7 +1,7 @@
 // caminho.mjs — acha o caminho mais natural pelo relevo, do começo ao fim
 // de um traçado, sem se afastar muito dele. Serve para encaixar os rios do
 // Natural Earth no fundo dos vales e para abrir passagens nas montanhas.
-import { MA, ML, MN, VX, VY, meiaDeLonLat } from "./meia_grade.mjs";
+import { MA, ML, MN, VX, VY, paraCheia, reduzidaDeLonLat } from "./grade_reduzida.mjs";
 
 export function criarBuscador() {
   const faixa = new Uint16Array(MN);   // número do último traçado que passou aqui
@@ -11,7 +11,7 @@ export function criarBuscador() {
   // Libera as células a até "raio" do traçado e devolve o começo e o fim.
   function abrirFaixa(pontos, raio) {
     numero++;
-    const p = pontos.map(meiaDeLonLat);
+    const p = pontos.map(reduzidaDeLonLat);
     const r2 = raio * raio, salto = Math.max(1, raio / 2);
     for (let k = 0; k + 1 < p.length; k++) {
       const [x0, y0] = p[k], [x1, y1] = p[k + 1];
@@ -30,7 +30,7 @@ export function criarBuscador() {
     return [p[0], p[p.length - 1]];
   }
 
-  /** Lista de [x, y] na meia grade, ou null. peso(i, n) = dificuldade de ir de i a n. */
+  /** Lista de [x, y] na grade reduzida, ou null. peso(i, n) = dificuldade de ir de i a n. */
   return function caminho(pontos, raio, peso) {
     const [ini, fim] = abrirFaixa(pontos, raio);
     const dentro = ([x, y]) => x >= 0 && y >= 0 && x < ML && y < MA;
@@ -71,7 +71,7 @@ export function suavizar(lista, janela = 3) {
     const r = Math.min(janela, k, lista.length - 1 - k);
     let sx = 0, sy = 0;
     for (let j = k - r; j <= k + r; j++) { sx += lista[j][0]; sy += lista[j][1]; }
-    return [Math.round(sx / (2 * r + 1) * 2 + 0.5), Math.round(sy / (2 * r + 1) * 2 + 0.5)];
+    return [Math.round(paraCheia(sx / (2 * r + 1))), Math.round(paraCheia(sy / (2 * r + 1)))];
   });
 }
 
